@@ -1,4 +1,4 @@
-# AGENTS.md — Personal Skills v3.0 (foundation)
+# AGENTS.md — Personal Skills v3.0 (skill library)
 
 This file governs maintenance of this repository. For consuming projects, start with [templates/AGENTS.md](templates/AGENTS.md).
 
@@ -18,7 +18,7 @@ This file governs maintenance of this repository. For consuming projects, start 
 
 ## Repository-specific rules
 - Keep canonical shared policies in core/ and portable skills in skills/; tool-specific agent adapters belong under agents/.
-- Existing root-level skills are legacy entries until M2. Do not move or rewrite them during M1.
+- Canonical skill paths are skills/<name>/SKILL.md. Check naming, metadata, catalog links and routing cases; run node tooling/validators/validate-skills.mjs.
 - Keep templates and documentation consistent. Do not describe planned features as implemented.
 - Do not copy project names, credentials, real user records or internal infrastructure details into the public toolkit.
 - For documentation changes, check links, naming, scope and consistency; for executable changes, run applicable tests.
