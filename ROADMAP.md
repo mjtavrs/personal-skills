@@ -5,8 +5,8 @@ Each milestone requires evidence and review before being called complete. This r
 | ID | Scope | Acceptance criteria | Status |
 |---|---|---|---|
 | M0 | Audit | Inventory and documented migration decisions | Initial audit complete |
-| M1 | Core & governance | Root/project instructions, principles, task tiers, quality gates, agent policy, routing and preservation of existing skills | Proposed for review |
-| M2 | Skills refactoring | Normalize and migrate ten legacy skills; remove duplication; validate triggers and metadata; document compatibility | Planned |
+| M1 | Core & governance | Root/project instructions, principles, task tiers, quality gates, agent policy, routing and preservation of existing skills | Merged |
+| M2 | Skills refactoring | Curate and migrate ten legacy skills; add targeted skills; validate metadata and prepare routing evaluations; document compatibility limits | Proposed for review |
 | M3 | Agent foundation | Minimal Codex role adapters; verify discovery, permissions and bounded delegation | Planned |
 | M4 | Design-to-code | Figma handoff template, component mapping, reference revision and visual review on pilot task | Planned |
 | M5 | Sandbox & client | Disposable local environment, synthetic data, personas, evidence capture, browser-only client permissions | Planned |
@@ -18,4 +18,4 @@ Each milestone requires evidence and review before being called complete. This r
 
 Collect a baseline before introducing new agents (M3–M5); M8 consolidates and evaluates those measurements. Prefer a small representative pilot and stop expanding automation that does not improve cost, time or quality.
 
-M1 intentionally excludes runtime agent configs, automation, installers, skill migration and any paid service.
+M2 provides instruction-only skills and a static validator. Runtime discovery and routing trials, agent adapters, Figma automation, sandbox and test selection integration remain separate work.

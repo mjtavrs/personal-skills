@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M1 — foundation for review.** The repository currently provides governance, a project instruction template, routing and a catalog of the ten existing skills. Agent adapters, installers, automated sandbox and benchmarks are planned, not implemented.
+**M2 — curated skills for review.** The repository provides governance, a project instruction template, routing and 13 portable skills. Agent adapters, installers, automated sandbox and benchmarks are planned, not implemented.
 
 ## Start here
 
@@ -15,12 +15,12 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M1)
+## Manual adoption (M2)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.
 3. Copy core/ to the project root, or adapt the template links to the actual location of the shared policies.
-4. Select only relevant skills from the catalog. Before installation, review their content and consult the target tool's current skill format and discovery paths. Legacy names and metadata will be standardized in M2.
+4. Select only relevant skills from the catalog. For Codex, copy selected skill directories into the project's .agents/skills/ or the user-level ~/.agents/skills/; for Claude Code, the project's .claude/skills/ or the user-level ~/.claude/skills/. Review the migration table before replacing older copies; avoid duplicate skill names. Check current runtime documentation.
 5. Record project-local commands, architecture, constraints and security boundaries in the project template. Keep sensitive context private.
 6. Validate discovery and run a small task before adopting the toolkit more broadly.
 
@@ -31,12 +31,12 @@ No installer, agent runtime, model access, CI integration or Figma connection is
 | Directory | Responsibility |
 |---|---|
 | core/ | Shared engineering and safety policies |
-| skills/ | Portable skills (catalog now; migration in M2) |
+| skills/ | Canonical portable skills and migration catalog |
 | agents/ | Planned runtime-specific role definitions |
 | workflows/ | Task routing and workflow recipes |
 | profiles/ | Project-specific context guidance |
 | templates/ | Reusable project instructions and artifacts |
-| tooling/ | Planned deterministic automation |
-| benchmarks/ | Planned cost and quality evaluation |
+| tooling/ | Static skill validator; broader automation planned |
+| benchmarks/ | Routing evaluation cases; live benchmarks planned |
 
-The ten legacy skill directories remain at the root until M2. The toolkit does not require paid services, but model usage and external tools may have their own limits or costs.
+M2 removes the legacy root paths; see the [migration catalog](skills/README.md). Run `node tooling/validators/validate-skills.mjs` (Node.js 18+) for the repository's static validation. [Routing evaluations](benchmarks/skill-routing.md) are designed but not yet executed in agent runtimes. The toolkit does not require paid services, but model usage and external tools may have their own limits or costs.
