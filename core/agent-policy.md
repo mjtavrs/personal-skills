@@ -14,7 +14,7 @@ These are role and delegation contracts, not runtime configurations. Enforce acc
 | Client | Persona, approved criteria, isolated app | Exploratory findings, steps, screenshots/traces | Browser and synthetic data only |
 | Design reviewer | Approved design and rendered UI | Fidelity, UX/accessibility findings | Read-only design and browser inspection |
 
-Initial roles are conceptual until runtime adapters are implemented in M3–M5.
+M3 supplies optional Codex definitions for Architect, Developer, Code reviewer and QA; runtime verification is pending. Client and Design reviewer remain conceptual until M4–M5.
 
 ## Delegation and cost
 
@@ -22,12 +22,12 @@ Initial roles are conceptual until runtime adapters are implemented in M3–M5.
 - Supply bounded inputs, explicit deliverables and stop conditions. Prefer diffs, relevant excerpts and artifact references over full transcripts.
 - Use the least expensive capable model and reasoning effort when the runtime supports it.
 - Default to at most three autonomous correction cycles per task; stop earlier on repeated failure, missing access, unclear criteria or budget exhaustion. A user can set a stricter cap.
-- Do not launch nested agents unless necessary and authorized by the task scope. Record usage if the runtime exposes it; report unavailable metrics rather than estimating them as measured.
+- M3 prohibits nested delegation; the main agent owns spawning and coordination. Start with one child at a time, at most two concurrent children for independent work. A concurrency cap is not a token budget. Record usage if the runtime exposes it; report unavailable metrics rather than estimating them as measured.
 - Review findings before changing code. Do not let reviewers quietly change criteria or self-approve critical work.
 
 ## Safety and human approvals
 
-Never give a browser/client agent production credentials, unrestricted network, source write access or real customer data. Use disposable test data and explicit allowlists where supported; isolate each run. Redact evidence before sharing. Do not run destructive commands or deploy, merge, publish or perform external side effects beyond the user's authorization.
+Codex subagents inherit parent permissions and MCP servers. For enforced read-only review, use a separately restricted parent session without write-capable connectors; verify effective policy. Never give a browser/client agent production credentials, unrestricted network, source write access or real customer data. Use disposable test data and explicit allowlists where supported; isolate each run. Redact evidence before sharing. Do not run destructive commands or deploy, merge, publish or perform external side effects beyond the user's authorization.
 
 Escalate T3 actions, scope expansions, unresolved security issues, material product/design decisions and requests to relax required validation. Human approval is not inferred from an agent passing a check.
 

@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — M2 skill curation
+## Unreleased — M3 agent foundation
+
+- Add four optional Codex role files and a static Python TOML validator.
+- Document inherited permissions, separate read-only parent review, bounded delegation and smoke/baseline cases.
+- Defer Client Agent and Design Reviewer to their implementation milestones. Runtime verification remains pending.
+
+## M2 skill curation (merged)
+
+- User-reported Windows validation: `Validated 13 skill files.`
 
 - Consolidate component splitting into clean-code-editor and explanation into Learning Mode.
 - Split resilience/performance, separate privacy/compliance from technical security, and modernize remaining skills.
