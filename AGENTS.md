@@ -1,4 +1,4 @@
-# AGENTS.md — Personal Skills v3.0 (agent foundation)
+# AGENTS.md — Personal Skills v3.0 (design-to-code)
 
 This file governs maintenance of this repository. For consuming projects, start with [templates/AGENTS.md](templates/AGENTS.md).
 
@@ -20,6 +20,7 @@ This file governs maintenance of this repository. For consuming projects, start 
 - Keep canonical shared policies in core/ and portable skills in skills/; tool-specific agent adapters belong under agents/.
 - Canonical skill paths are skills/<name>/SKILL.md. Check naming, metadata, catalog links and routing cases; run node tooling/validators/validate-skills.mjs.
 - Validate Codex role definitions with python tooling/validators/validate-agents.py (Python 3.11+). Role instructions do not enforce sandbox permissions.
+- For handoff changes run the synthetic fixture check: node tooling/validators/validate-handoff.mjs --fixture benchmarks/fixtures/design-handoff/manifest.json. Never treat fixture mode as approval.
 - Keep templates and documentation consistent. Do not describe planned features as implemented.
 - Do not copy project names, credentials, real user records or internal infrastructure details into the public toolkit.
 - For documentation changes, check links, naming, scope and consistency; for executable changes, run applicable tests.

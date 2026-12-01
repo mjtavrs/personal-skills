@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — M3 agent foundation
+## Unreleased — M4 design-to-code
+
+- Add figma-to-code skill and optional design-reviewer role; retain existing skills.
+- Add revision-bound handoff template, reference integrity validator, synthetic fixture and pilot protocol.
+- Document optional Figma remote MCP, local-export fallback, bounded retrieval and independent visual review. Live pilot pending.
+
+## M3 agent foundation (merged)
 
 - Add four optional Codex role files and a static Python TOML validator.
 - Document inherited permissions, separate read-only parent review, bounded delegation and smoke/baseline cases.

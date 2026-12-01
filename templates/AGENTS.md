@@ -20,7 +20,7 @@ Do not assume missing constraints. Inspect repository evidence and ask only mate
 - Classify T0/T1/T2/T3 by risk. Use direct execution for T0, brief plan for T1, written plan and acceptance criteria for T2/T3. Escalate when risk increases.
 - Use only relevant, installed skills. Do not assume agents or tools exist; verify availability. Prefer deterministic tooling; delegate only distinct work. Keep T0/T1 single-agent by default. When M3 roles are installed and verified, use one child at a time unless independent work justifies two; no nested delegation. Verify actual parent permissions before sensitive review or execution.
 - Respect existing architecture, domain invariants and project conventions. Avoid oversized or mixed-responsibility files and speculative abstractions. Use English identifiers.
-- Reuse approved design components and references; ask before material changes to approved UX. Verify actual behavior, accessibility and relevant states.
+- Reuse approved design components and references; ask before material changes to approved UX. Verify actual behavior, accessibility and relevant states. For substantial UI work use the approved versioned handoff packet, reuse stored evidence first and bound MCP reads; use the design reviewer only when justified.
 - During iteration select tests by impact; broaden when uncertain. Run required full checks before merge/release. Never weaken tests to hide defects.
 - Protect data and credentials, validate untrusted inputs, enforce authorization server-side where applicable, and isolate exploration from production.
 - Critical or irreversible actions, deployments, merges and material product decisions need explicit authorization. Preserve unrelated changes.

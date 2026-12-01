@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "project-empty-state",
+  "revision": "fixture-v1",
+  "source": {
+    "kind": "fixture",
+    "reference": "Synthetic SVG; not exported from Figma"
+  },
+  "approval": {
+    "status": "fixture",
+    "revision": "fixture-v1"
+  },
+  "screens": [
+    {
+      "id": "projects-empty-mobile",
+      "frame": "synthetic-projects-empty",
+      "viewport": {
+        "width": 360,
+        "height": 220
+      },
+      "reference": {
+        "path": "reference.svg",
+        "sha256": "9ad69c8397c97164fc4f2d9e453715737d2eb7fbf171d34deeee80882d2ede1e"
+      },
+      "states": [
+        "empty"
+      ],
+      "behavior": "Card width follows container; content stacks; CTA remains reachable. Only the empty state is in scope."
+    }
+  ],
+  "tokens": {
+    "surface.canvas": "#F8FAFC",
+    "surface.card": "#FFFFFF",
+    "border.default": "#CBD5E1",
+    "text.primary": "#0F172A",
+    "text.muted": "#475569",
+    "action.primary": "#1D4ED8",
+    "action.text": "#FFFFFF",
+    "space.outer": "16px",
+    "space.inner": "16px",
+    "radius.card": "12px",
+    "radius.button": "8px",
+    "font.family": "Arial, sans-serif"
+  },
+  "components": [
+    {
+      "design": "Project empty card",
+      "code": "EmptyState",
+      "status": "planned"
+    },
+    {
+      "design": "Primary CTA",
+      "code": "Button",
+      "status": "planned"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-1",
+      "check": "At 360px, no horizontal overflow; card and text visible."
+    },
+    {
+      "id": "AC-2",
+      "check": "Create project is an accessible button with visible keyboard focus."
+    },
+    {
+      "id": "AC-3",
+      "check": "Invoking CTA calls the assigned create action once; navigation and backend are out of scope."
+    }
+  ],
+  "openDecisions": []
+}
