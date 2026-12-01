@@ -1,0 +1,2 @@
+# Keep hash-verified synthetic SVG references byte-stable across checkouts.
+/benchmarks/fixtures/design-handoff/*.svg text eol=lf
