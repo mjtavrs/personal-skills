@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "revision": "",
+  "context": {
+    "screen": "",
+    "state": "",
+    "browser": "",
+    "platform": "",
+    "environment": "",
+    "viewport": [
+      0,
+      0
+    ],
+    "dpr": 1,
+    "theme": "",
+    "locale": "",
+    "seed": ""
+  },
+  "image": {
+    "path": "baseline.png",
+    "sha256": ""
+  },
+  "approval": {
+    "status": "draft",
+    "revision": "",
+    "sha256": "",
+    "by": ""
+  },
+  "maxChangedPixels": 0,
+  "channelTolerance": 0
+}

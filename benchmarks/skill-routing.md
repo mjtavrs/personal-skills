@@ -1,6 +1,6 @@
-# Skill routing evaluation — M5
+# Skill routing evaluation — M6
 
-These are 48 proposed evaluation prompts (two positive and one negative per skill), not results of live agent runs. Negative means the named skill should not activate for that prompt alone; other skills may be appropriate. Use fresh sessions and the same installed catalog, model, reasoning settings and task context. Test implicit routing without naming the skill; separately test explicit invocation and discovery. Record actual loaded skills, correctness, unnecessary activations, token usage if exposed and evidence. Do not infer quality from routing alone.
+These are 51 proposed evaluation prompts (two positive and one negative per skill), not results of live agent runs. Negative means the named skill should not activate for that prompt alone; other skills may be appropriate. Use fresh sessions and the same installed catalog, model, reasoning settings and task context. Test implicit routing without naming the skill; separately test explicit invocation and discovery. Record actual loaded skills, correctness, unnecessary activations, token usage if exposed and evidence. Do not infer quality from routing alone.
 
 | Skill | Positive A | Positive B | Negative |
 |---|---|---|---|
@@ -20,6 +20,7 @@ These are 48 proposed evaluation prompts (two positive and one negative per skil
 | figma-to-code | Implement an approved mobile packet in an existing React app | Implement an approved exported design with no MCP access | Review an existing screen without implementation |
 | sandbox-management | Verify disposable network and synthetic seed before exploration | Prepare a local isolated fixture for integration tests | Correct a typo |
 | exploratory-testing | Explore an approved flow with a manager persona | Investigate mobile feedback through a verified sandbox | Run existing unit tests only |
+| visual-regression | Compare approved browser baseline against changed dashboard | Investigate visual diff after CSS change | Create an initial Figma design |
 
 ## Result template
 
