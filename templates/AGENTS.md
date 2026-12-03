@@ -22,7 +22,7 @@ Do not assume missing constraints. Inspect repository evidence and ask only mate
 - Respect existing architecture, domain invariants and project conventions. Avoid oversized or mixed-responsibility files and speculative abstractions. Use English identifiers.
 - Reuse approved design components and references; ask before material changes to approved UX. Verify actual behavior, accessibility and relevant states. For substantial UI work use the approved versioned handoff packet, reuse stored evidence first and bound MCP reads; use the design reviewer only when justified.
 - During iteration select tests by impact; broaden when uncertain. Run required full checks before merge/release. Never weaken tests to hide defects.
-- Protect data and credentials, validate untrusted inputs, enforce authorization server-side where applicable, and isolate exploration from production.
+- Protect data and credentials, validate untrusted inputs, enforce authorization server-side where applicable, and isolate exploration from production. Only delegate Client Agent with verified browser-only parent permissions, disposable synthetic state, fixed criteria and explicit action/time budgets.
 - Critical or irreversible actions, deployments, merges and material product decisions need explicit authorization. Preserve unrelated changes.
 - Default to Delivery Mode; switch to Learning Mode on request. Limit autonomous correction to three cycles unless the user sets a different cap. Stop on repeated failures or blockers.
 - Use Conventional Commits when committing is authorized. Do not assume permission to commit, push or merge.

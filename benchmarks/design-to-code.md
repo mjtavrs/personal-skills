@@ -20,7 +20,8 @@ git ls-files --eol -- benchmarks/fixtures/design-handoff/reference.svg
 Expected working-tree line endings: LF. If you have no local edits to the fixture that need preserving, refresh that one file after pulling the fix:
 
 ```powershell
-git checkout-index --force -- benchmarks/fixtures/design-handoff/reference.svg
+Remove-Item benchmarks/fixtures/design-handoff/reference.svg
+git restore --worktree -- benchmarks/fixtures/design-handoff/reference.svg
 node tooling/validators/validate-handoff.mjs --fixture benchmarks/fixtures/design-handoff/manifest.json
 ```
 

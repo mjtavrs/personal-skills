@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — M4 design-to-code
+## Unreleased — M5 sandbox and client
+
+- Add synthetic reference app, Compose sandbox and opt-in Playwright MCP config.
+- Add sandbox-management, exploratory-testing, client role, personas and structured report template.
+- Add deterministic HTTP test and optional browser smoke with evidence; document blocked browser/Docker authoring validation.
+- Require verified parent capabilities before autonomous client exploration; no production access.
+
+## M4 design-to-code (merged)
+
+- User-confirmed Windows fixture validation after restoring LF bytes.
 
 - Add figma-to-code skill and optional design-reviewer role; retain existing skills.
 - Add revision-bound handoff template, reference integrity validator, synthetic fixture and pilot protocol.

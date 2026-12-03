@@ -14,7 +14,7 @@ These are role and delegation contracts, not runtime configurations. Enforce acc
 | Client | Persona, approved criteria, isolated app | Exploratory findings, steps, screenshots/traces | Browser and synthetic data only |
 | Design reviewer | Approved design and rendered UI | Fidelity, UX/accessibility findings | Read-only design and browser inspection |
 
-M3–M4 supply optional Codex definitions for Architect, Developer, Code reviewer, QA and Design reviewer; runtime verification is pending. Client remains conceptual until M5.
+M3–M5 supply six optional Codex definitions including Client; runtime verification is pending. Client requires verified browser-only parent capabilities, not merely a role prompt. If isolation cannot be enforced, use supervised synthetic checks instead of autonomous delegation.
 
 ## Delegation and cost
 
@@ -27,7 +27,7 @@ M3–M4 supply optional Codex definitions for Architect, Developer, Code reviewe
 
 ## Safety and human approvals
 
-Codex subagents inherit parent permissions and MCP servers. For enforced read-only review, use a separately restricted parent session without write-capable connectors; verify effective policy. Never give a browser/client agent production credentials, unrestricted network, source write access or real customer data. Use disposable test data and explicit allowlists where supported; isolate each run. Redact evidence before sharing. Do not run destructive commands or deploy, merge, publish or perform external side effects beyond the user's authorization.
+Codex subagents inherit parent permissions and MCP servers. For enforced read-only review, use a separately restricted parent session without write-capable connectors; verify effective policy. Never give a browser/client agent production credentials, unrestricted network, source write access or real customer data. Use disposable test data and explicit allowlists where supported; isolate each run. For exploratory runs use one persona, default at most 20 browser calls, two screenshots and five minutes; stop at first limit. These are policy limits, not enforced timers. Redact evidence before sharing. Do not run destructive commands or deploy, merge, publish or perform external side effects beyond the user's authorization.
 
 Escalate T3 actions, scope expansions, unresolved security issues, material product/design decisions and requests to relax required validation. Human approval is not inferred from an agent passing a check.
 
