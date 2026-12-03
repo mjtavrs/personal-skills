@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "",
+  "revision": "",
+  "source": {
+    "kind": "figma",
+    "reference": ""
+  },
+  "approval": {
+    "status": "draft",
+    "revision": "",
+    "by": "",
+    "at": ""
+  },
+  "screens": [
+    {
+      "id": "",
+      "frame": "",
+      "viewport": {
+        "width": 0,
+        "height": 0
+      },
+      "reference": {
+        "path": "",
+        "sha256": ""
+      },
+      "states": [],
+      "behavior": ""
+    }
+  ],
+  "tokens": {},
+  "components": [],
+  "acceptance": [],
+  "openDecisions": [
+    "Resolve design and acceptance criteria before implementation."
+  ]
+}

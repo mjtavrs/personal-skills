@@ -14,7 +14,7 @@ These are role and delegation contracts, not runtime configurations. Enforce acc
 | Client | Persona, approved criteria, isolated app | Exploratory findings, steps, screenshots/traces | Browser and synthetic data only |
 | Design reviewer | Approved design and rendered UI | Fidelity, UX/accessibility findings | Read-only design and browser inspection |
 
-M3 supplies optional Codex definitions for Architect, Developer, Code reviewer and QA; runtime verification is pending. Client and Design reviewer remain conceptual until M4–M5.
+M3–M4 supply optional Codex definitions for Architect, Developer, Code reviewer, QA and Design reviewer; runtime verification is pending. Client remains conceptual until M5.
 
 ## Delegation and cost
 

@@ -1,6 +1,6 @@
 # Workflow routing
 
-M3 adds optional Codex role definitions; the main agent remains the orchestrator. Detailed recipes and automated orchestration are later milestones.
+M3–M4 add optional Codex role definitions; the main agent remains the orchestrator. Detailed recipes and automated orchestration are later milestones.
 
 | Task | Default route |
 |---|---|
@@ -9,8 +9,8 @@ M3 adds optional Codex role definitions; the main agent remains the orchestrator
 | T2 | Discovery → plan/criteria → implementation → affected tests → independent review when available |
 | T3 | Risk/approval → plan/criteria → controlled implementation → security/recovery checks → independent review → release gate |
 
-Add the design-to-code route for significant UI changes: approved design → bounded handoff → implementation → visual and functional review. Add sandbox exploration for meaningful user journeys when available; keep tests deterministic where possible. Use broader checks when the impacted surface is uncertain.
+Use the [design-to-code workflow](design-to-code.md) for significant UI changes: approved design → bounded handoff → implementation → visual and functional review. Add sandbox exploration for meaningful user journeys when available; keep tests deterministic where possible. Use broader checks when the impacted surface is uncertain.
 
-For T2/T3, delegate an architect only if planning needs separate expertise, a developer only for a bounded work package, a reviewer for independent findings, and QA when validation scope warrants it. Prefer the main agent for routine implementation and deterministic test runs. Do not spawn all roles automatically. See [Codex adapters](../agents/codex/README.md).
+For T2/T3, delegate an architect only if planning needs separate expertise, a developer only for a bounded work package, a reviewer for independent findings, and QA when validation scope warrants it. Prefer the main agent for routine implementation and deterministic test runs. Delegate design-reviewer only for meaningful visual uncertainty after implementation. Do not spawn all roles automatically. See [Codex adapters](../agents/codex/README.md).
 
 Apply [quality gates](../core/quality-gates.md) and [agent policy](../core/agent-policy.md). The presence of a workflow does not imply that supporting agents or automation are installed.

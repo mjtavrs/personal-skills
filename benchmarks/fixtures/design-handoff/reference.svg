@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <rect width="360" height="220" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="328" height="188" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="32" y="52" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#0F172A">Projects</text>
+  <text x="32" y="85" font-family="Arial,sans-serif" font-size="14" fill="#475569">No projects yet.</text>
+  <rect x="32" y="108" width="144" height="44" rx="8" fill="#1D4ED8"/>
+  <text x="104" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#FFFFFF">Create project</text>
+</svg>

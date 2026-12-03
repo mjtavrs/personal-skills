@@ -1,4 +1,4 @@
-"""Validate the deliberately small M3 Codex role-file subset (Python 3.11+)."""
+"""Validate the deliberately small M4 Codex role-file subset (Python 3.11+)."""
 from pathlib import Path
 import re
 import sys
@@ -6,7 +6,7 @@ import tomllib
 
 root = Path(__file__).resolve().parents[2]
 directory = root / "agents" / "codex"
-expected = {"architect", "developer", "code-reviewer", "qa-engineer"}
+expected = {"architect", "developer", "code-reviewer", "qa-engineer", "design-reviewer"}
 required = {"name", "description", "developer_instructions"}
 errors = []
 names = set()

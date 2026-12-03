@@ -22,7 +22,7 @@ If uncertain between tiers, use the higher tier. Do not downgrade security-sensi
 
 ## Design gate
 
-For substantial UI work, identify approved frame/revision, component mappings, viewport and states (loading, empty, error, success) before implementation. If no design is approved, surface the gap and obtain approval for material choices. Verify accessibility and actual browser behavior; visual comparison with Figma is not the same as browser-to-browser regression. Baselines must be reviewed before adoption.
+For substantial UI work, identify approved frame/revision, component mappings, viewport and states (loading, empty, error, success) before implementation. If no design is approved, surface the gap and obtain approval for material choices. Verify accessibility and actual browser behavior; visual comparison with Figma is not the same as browser-to-browser regression. Baselines must be reviewed before adoption. Use the project-local approved handoff packet with revision and hash-verified references; the toolkit validator checks structure and integrity, not authenticity of approval. For meaningful visual review, compare actual state and viewport, and report missing evidence.
 
 ## Definition of done
 

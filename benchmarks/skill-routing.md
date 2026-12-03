@@ -1,6 +1,6 @@
-# Skill routing evaluation — M2
+# Skill routing evaluation — M4
 
-These are 39 proposed evaluation prompts (two positive and one negative per skill), not results of live agent runs. Negative means the named skill should not activate for that prompt alone; other skills may be appropriate. Use fresh sessions and the same installed catalog, model, reasoning settings and task context. Test implicit routing without naming the skill; separately test explicit invocation and discovery. Record actual loaded skills, correctness, unnecessary activations, token usage if exposed and evidence. Do not infer quality from routing alone.
+These are 42 proposed evaluation prompts (two positive and one negative per skill), not results of live agent runs. Negative means the named skill should not activate for that prompt alone; other skills may be appropriate. Use fresh sessions and the same installed catalog, model, reasoning settings and task context. Test implicit routing without naming the skill; separately test explicit invocation and discovery. Record actual loaded skills, correctness, unnecessary activations, token usage if exposed and evidence. Do not infer quality from routing alone.
 
 | Skill | Positive A | Positive B | Negative |
 |---|---|---|---|
@@ -17,6 +17,7 @@ These are 39 proposed evaluation prompts (two positive and one negative per skil
 | code-review | Review a PR diff for regressions | Inspect a changed contract and callers | Implement a new component without asking for review |
 | test-impact-analysis | Select checks after shared configuration changes | Select checks after a component change | Explain what a variable means |
 | design-handoff | Prepare approved Figma frames for React implementation | Map approved mockup states to existing components | Choose a new visual identity from scratch |
+| figma-to-code | Implement an approved mobile packet in an existing React app | Implement an approved exported design with no MCP access | Review an existing screen without implementation |
 
 ## Result template
 
