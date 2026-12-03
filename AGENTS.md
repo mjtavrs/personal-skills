@@ -1,4 +1,4 @@
-# AGENTS.md — Personal Skills v3.0 (design-to-code)
+# AGENTS.md — Personal Skills v3.0 (sandbox and client)
 
 This file governs maintenance of this repository. For consuming projects, start with [templates/AGENTS.md](templates/AGENTS.md).
 
@@ -21,6 +21,7 @@ This file governs maintenance of this repository. For consuming projects, start 
 - Canonical skill paths are skills/<name>/SKILL.md. Check naming, metadata, catalog links and routing cases; run node tooling/validators/validate-skills.mjs.
 - Validate Codex role definitions with python tooling/validators/validate-agents.py (Python 3.11+). Role instructions do not enforce sandbox permissions.
 - For handoff changes run the synthetic fixture check: node tooling/validators/validate-handoff.mjs --fixture benchmarks/fixtures/design-handoff/manifest.json. Never treat fixture mode as approval.
+- For sandbox changes run node --test tooling/sandbox/fixture/server.test.mjs; run browser/Compose smoke when available, and report blockers. Never use real data or weaken sandbox restrictions.
 - Keep templates and documentation consistent. Do not describe planned features as implemented.
 - Do not copy project names, credentials, real user records or internal infrastructure details into the public toolkit.
 - For documentation changes, check links, naming, scope and consistency; for executable changes, run applicable tests.

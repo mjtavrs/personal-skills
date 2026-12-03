@@ -1,6 +1,6 @@
 # Skill catalog
 
-M4 expands the catalog to 14 portable instruction-only skills. Install only those relevant to your work; the canonical distribution directory is skills/, not a runtime discovery location.
+M5 expands the catalog to 16 portable instruction-only skills. Install only those relevant to your work; the canonical distribution directory is skills/, not a runtime discovery location.
 
 | Skill | Primary trigger |
 |---|---|
@@ -18,6 +18,8 @@ M4 expands the catalog to 14 portable instruction-only skills. Install only thos
 | [test-impact-analysis](test-impact-analysis/SKILL.md) | Select tests for a scoped change using changed files, callers, dependency impact, contracts and risk. Use to shorten iteration without removing required coverage. |
 | [design-handoff](design-handoff/SKILL.md) | Prepare a bounded implementation handoff from approved Figma frames or other design references. Use before substantial UI implementation, not to redesign an approved interface. |
 | [figma-to-code](figma-to-code/SKILL.md) | Implement an approved Figma or exported UI handoff within an existing codebase. |
+| [sandbox-management](sandbox-management/SKILL.md) | Prepare or verify a disposable local environment before isolation-sensitive tests. |
+| [exploratory-testing](exploratory-testing/SKILL.md) | Explore an approved running application through a bounded user persona. |
 
 ## Migration from M1
 

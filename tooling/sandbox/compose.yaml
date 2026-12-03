@@ -1,0 +1,41 @@
+# Disposable reference fixture; no host ports, production data or Docker socket.
+services:
+  app:
+    image: node:22-alpine
+    pull_policy: never
+    user: node
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    environment:
+      SANDBOX_HOST: "0.0.0.0"
+      SANDBOX_PORT: "4173"
+    volumes:
+      - ./fixture:/app:ro
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks: ["sandbox"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    mem_limit: 256m
+    pids_limit: 64
+  browser:
+    image: ${PSKILLS_MCP_IMAGE:-mcr.microsoft.com/playwright/mcp:latest}
+    pull_policy: never
+    profiles: ["client"]
+    working_dir: /artifacts
+    command: ["--isolated", "--allowed-origins", "http://app:4173", "--block-service-workers", "--no-webmcp", "--output-dir", "/artifacts", "--timeout-action", "5000", "--timeout-navigation", "15000"]
+    volumes:
+      - ./artifacts:/artifacts
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks: ["sandbox"]
+    shm_size: 256m
+    mem_limit: 1536m
+    pids_limit: 256
+networks:
+  sandbox:
+    internal: true

@@ -1,6 +1,6 @@
-# Codex agent adapters — M4
+# Codex agent adapters — M5
 
-Five opt-in custom roles. Codex remains the orchestrator. The canonical files here are distribution artifacts, not automatically discovered agents.
+Six opt-in custom roles. Codex remains the orchestrator. The canonical files here are distribution artifacts, not automatically discovered agents.
 
 | Role | Primary skills (if installed and relevant) | Contract |
 |---|---|---|
@@ -9,6 +9,7 @@ Five opt-in custom roles. Codex remains the orchestrator. The canonical files he
 | [code-reviewer](code-reviewer.toml) | code-review, secure-backend-review, privacy-compliance-review | Independent findings; no edits |
 | [qa-engineer](qa-engineer.toml) | test-impact-analysis | Checks and evidence; tests only when explicitly assigned |
 | [design-reviewer](design-reviewer.toml) | ux-flow-critic | Independent visual and usability findings; no edits |
+| [client](client.toml) | sandbox-management, exploratory-testing | Bounded synthetic browser exploration; no edits |
 
 ## Installation and limits
 
@@ -29,7 +30,7 @@ See [official subagent documentation](https://learn.chatgpt.com/docs/agent-confi
 
 Current Codex custom agents inherit the parent's permissions, provider and MCP servers. Role instructions are not sandbox enforcement. Do not place sandbox_mode, approval_policy or mcp_servers overrides in these role files and assume they are effective. For technically enforced read-only review, use a separate parent session configured read-only, with write-capable connectors and tools unavailable and no secrets or real user data. Check the actual runtime policy. A developer session requires appropriately scoped write access. QA may need a disposable workspace for test outputs. If the necessary isolation is unavailable, report that limitation rather than claiming it was enforced.
 
-The Client Agent remains deferred until M5. Design reviewer is optional; use the [design-to-code workflow](../../workflows/design-to-code.md) and supplied evidence. No actual role installation or permission configuration is provisioned here.
+The Client Agent is optional; require verified browser-only parent permissions and the [sandbox workflow](../../workflows/sandbox-client.md). If unavailable, stop or use supervised synthetic calls. Design reviewer remains optional; use the [design-to-code workflow](../../workflows/design-to-code.md). No actual role installation or permission configuration is provisioned here.
 
 ## Smoke tests
 

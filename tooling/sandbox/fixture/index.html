@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox projects</title>
+<style>
+* { box-sizing: border-box; } body { margin: 0; font: 16px system-ui,sans-serif; color: #172033; background: #f1f5f9; }
+main { max-width: 640px; margin: 24px auto; padding: 16px; } section { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; }
+label { display: block; margin: 12px 0 4px; } input, button { font: inherit; min-height: 44px; border-radius: 6px; padding: 8px; } input { width: 100%; border: 1px solid #64748b; }
+button { margin-top: 8px; background: #1d4ed8; color: white; border: 0; cursor: pointer; } :focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
+li { padding: 8px 0; overflow-wrap: anywhere; } #message { min-height: 24px; } [hidden] { display: none; }
+</style>
+</head>
+<body><main><section aria-labelledby="heading">
+<h1 id="heading">Projects</h1><p>Synthetic sandbox. Changes reset on reload.</p>
+<form id="create" novalidate>
+<label for="name">Project name</label><input id="name" maxlength="80" autocomplete="off" required>
+<button type="submit">Create project</button><p id="message" role="status" aria-live="polite"></p>
+</form>
+<label for="filter">Filter projects</label><input id="filter" autocomplete="off">
+<ul id="projects" aria-label="Project list"></ul><p id="empty" hidden>No matching projects.</p>
+</section></main>
+<script>
+const projects = ['Atlas Demo', 'Harbor Demo'];
+const name = document.getElementById('name');
+const filter = document.getElementById('filter');
+const list = document.getElementById('projects');
+const message = document.getElementById('message');
+function render() {
+  const visible = projects.filter(value => value.toLowerCase().includes(filter.value.trim().toLowerCase()));
+  list.replaceChildren(...visible.map(value => { const li = document.createElement('li'); li.textContent = value; return li; }));
+  document.getElementById('empty').hidden = visible.length !== 0;
+}
+document.getElementById('create').addEventListener('submit', event => {
+  event.preventDefault();
+  const value = name.value.trim();
+  if (!value || projects.some(project => project.toLowerCase() === value.toLowerCase())) {
+    message.textContent = value ? 'Project already exists.' : 'Project name is required.';
+    name.setAttribute('aria-invalid', 'true'); name.focus(); return;
+  }
+  projects.push(value); name.value = ''; filter.value = ''; name.removeAttribute('aria-invalid');
+  message.textContent = 'Project created.'; render();
+});
+filter.addEventListener('input', render); render();
+</script>
+</body></html>

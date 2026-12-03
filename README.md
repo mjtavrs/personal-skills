@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M4 — design-to-code for review.** Governance, 14 portable skills, five optional Codex roles and a versioned handoff workflow with offline fixture validation. Real Codex/Figma integration, isolation and live benchmarks remain pending.
+**M5 — sandbox and client for review.** Governance, 16 portable skills, six optional Codex roles, versioned design handoff and a disposable synthetic sandbox reference. HTTP smoke passed; Docker/MCP, browser and real Codex/Figma trials remain pending.
 
 ## Start here
 
@@ -14,10 +14,11 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Skill catalog](skills/README.md): current skill paths and migration decisions.
 - [Codex agents](agents/codex/README.md): optional role definitions and installation.
 - [Design-to-code workflow](workflows/design-to-code.md): approved packet, optional Figma MCP and visual review.
+- [Sandbox and Client Agent](workflows/sandbox-client.md): disposable reference, personas, exploration and reports.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M4)
+## Manual adoption (M5)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.
@@ -27,7 +28,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 6. Optionally install selected [Codex agent adapters](agents/codex/README.md); confirm named discovery, actual permissions and the baseline before delegating.
 7. Validate discovery and run a small task before adopting the toolkit more broadly.
 
-No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
+No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
 
 ## Design
 
@@ -35,11 +36,11 @@ No installer, agent runtime, model access, CI integration or Figma connection is
 |---|---|
 | core/ | Shared engineering and safety policies |
 | skills/ | Canonical portable skills and migration catalog |
-| agents/ | Five Codex role definitions; other adapters planned |
+| agents/ | Six Codex role definitions; other adapters planned |
 | workflows/ | Task routing and workflow recipes |
 | profiles/ | Project-specific context guidance |
 | templates/ | Reusable project instructions and artifacts |
-| tooling/ | Static skill, agent and handoff validators; broader automation planned |
+| tooling/ | Static validators and executable sandbox reference; broader automation planned |
 | benchmarks/ | Routing evaluation cases; live benchmarks planned |
 
 M2 removes the legacy root paths; see the [migration catalog](skills/README.md). Run `node tooling/validators/validate-skills.mjs` (Node.js 18+) for the repository's static validation. [Routing evaluations](benchmarks/skill-routing.md) are designed but not yet executed in agent runtimes. The toolkit does not require paid services, but model usage and external tools may have their own limits or costs.

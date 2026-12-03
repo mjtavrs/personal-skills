@@ -1,0 +1,8 @@
+# Copy into a dedicated trusted test session config; replace the absolute path.
+# Never enable this alongside production connectors for the Client Agent.
+[mcp_servers.pskills_playwright]
+command = "docker"
+args = ["compose", "-p", "pskills-m5", "-f", "C:/PATH/personal-skills/tooling/sandbox/compose.yaml", "run", "--rm", "-T", "--no-deps", "browser"]
+startup_timeout_sec = 60
+tool_timeout_sec = 30
+enabled_tools = ["browser_navigate", "browser_snapshot", "browser_click", "browser_type", "browser_fill_form", "browser_press_key", "browser_resize", "browser_take_screenshot", "browser_console_messages", "browser_network_requests", "browser_wait_for", "browser_close"]
