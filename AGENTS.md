@@ -1,4 +1,4 @@
-# AGENTS.md — Personal Skills v3.0 (intelligent testing)
+# AGENTS.md — Personal Skills v3.0 (controlled autonomy)
 
 This file governs maintenance of this repository. For consuming projects, start with [templates/AGENTS.md](templates/AGENTS.md).
 
@@ -23,6 +23,7 @@ This file governs maintenance of this repository. For consuming projects, start 
 - For handoff changes run the synthetic fixture check: node tooling/validators/validate-handoff.mjs --fixture benchmarks/fixtures/design-handoff/manifest.json. Never treat fixture mode as approval.
 - For sandbox changes run node --test tooling/sandbox/fixture/server.test.mjs; run browser/Compose smoke when available, and report blockers. Never use real data or weaken sandbox restrictions.
 - For testing tooling changes run node --test tooling/testing/select-tests.test.mjs and python -m unittest discover -s tooling/testing -p test_visual_compare.py (Pillow required); do not alter baseline or map without review.
+- For autonomy tooling run python -m unittest discover -s tooling/autonomy -p test_run_task.py; use trusted synthetic commands only, never production or live model calls without authorization.
 - Keep templates and documentation consistent. Do not describe planned features as implemented.
 - Do not copy project names, credentials, real user records or internal infrastructure details into the public toolkit.
 - For documentation changes, check links, naming, scope and consistency; for executable changes, run applicable tests.

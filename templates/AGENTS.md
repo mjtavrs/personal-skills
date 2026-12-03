@@ -24,7 +24,7 @@ Do not assume missing constraints. Inspect repository evidence and ask only mate
 - During iteration select tests by impact using a reviewed project-local map or native tooling; broaden when uncertain. A plan is not evidence. Compare affected browser captures to reviewed baselines without auto-updating them. Run required full checks before merge/release. Never weaken tests to hide defects.
 - Protect data and credentials, validate untrusted inputs, enforce authorization server-side where applicable, and isolate exploration from production. Only delegate Client Agent with verified browser-only parent permissions, disposable synthetic state, fixed criteria and explicit action/time budgets.
 - Critical or irreversible actions, deployments, merges and material product decisions need explicit authorization. Preserve unrelated changes.
-- Default to Delivery Mode; switch to Learning Mode on request. Limit autonomous correction to three cycles unless the user sets a different cap. Stop on repeated failures or blockers.
+- Default to Delivery Mode; switch to Learning Mode on request. Limit autonomous correction to three cycles unless the user sets a different cap. Stop on repeated failures or blockers. Use the optional M7 controller only for reviewed noncritical tasks, with trusted commands, verified isolation, protected files and explicit execution; never treat a ready status as release approval.
 - Use Conventional Commits when committing is authorized. Do not assume permission to commit, push or merge.
 
 ## Delivery format

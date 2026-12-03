@@ -21,6 +21,7 @@ M3–M5 supply six optional Codex definitions including Client; runtime verifica
 - Use the main agent alone for T0/T1 unless there is a concrete reason to delegate. For T2/T3 select only roles that provide distinct value.
 - Supply bounded inputs, explicit deliverables and stop conditions. Prefer diffs, relevant excerpts and artifact references over full transcripts.
 - Use the least expensive capable model and reasoning effort when the runtime supports it.
+- For opt-in noncritical M7 controller runs, require reviewed commands, protected inputs, verified permissions and independent review. No T3 or unattended live adapters without effective isolation.
 - Default to at most three autonomous correction cycles per task; stop earlier on repeated failure, missing access, unclear criteria or budget exhaustion. A user can set a stricter cap.
 - M3 prohibits nested delegation; the main agent owns spawning and coordination. Start with one child at a time, at most two concurrent children for independent work. A concurrency cap is not a token budget. Record usage if the runtime exposes it; report unavailable metrics rather than estimating them as measured.
 - Review findings before changing code. Do not let reviewers quietly change criteria or self-approve critical work.

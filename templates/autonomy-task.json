@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "tier": "T2",
+  "task": "Replace with the approved bounded task",
+  "criteria": "docs/acceptance.md",
+  "protected": [
+    "tests/acceptance.test.ts",
+    "tooling/testing/impact-map.json"
+  ],
+  "editable": [
+    "src/example.ts"
+  ],
+  "maxCorrections": 3,
+  "maxSeconds": 600,
+  "stepSeconds": 120,
+  "developer": [
+    "REPLACE_WITH_REVIEWED_DEVELOPER_ADAPTER"
+  ],
+  "reviewer": [
+    "REPLACE_WITH_REVIEWED_REVIEW_ADAPTER"
+  ],
+  "checks": {
+    "target": [
+      "REPLACE_WITH_TARGETED_TEST_COMMAND"
+    ],
+    "full": [
+      "REPLACE_WITH_FULL_TEST_COMMAND"
+    ]
+  },
+  "iteration": [
+    "target"
+  ]
+}
