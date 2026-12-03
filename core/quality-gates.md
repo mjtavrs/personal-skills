@@ -13,6 +13,7 @@ If uncertain between tiers, use the higher tier. Do not downgrade security-sensi
 
 ## Test selection
 
+- When using a reviewed impact map, treat selector output as a plan, not evidence. Unknown dependencies, dirty state, changed map, unsupported changes and T3 broaden to full; invalid config blocks planning and requires manual full validation.
 - During iteration run tests related to the change and its transitive impact. If impact cannot be established, broaden the scope.
 - At task completion run applicable module/integration/visual checks, plus build/type/lint checks as appropriate.
 - Before merge/release run the project's required CI and full applicable suite. Shared configuration, dependency, authentication and data migrations justify broader validation early.
@@ -22,7 +23,7 @@ If uncertain between tiers, use the higher tier. Do not downgrade security-sensi
 
 ## Design gate
 
-For substantial UI work, identify approved frame/revision, component mappings, viewport and states (loading, empty, error, success) before implementation. If no design is approved, surface the gap and obtain approval for material choices. Verify accessibility and actual browser behavior; visual comparison with Figma is not the same as browser-to-browser regression. Baselines must be reviewed before adoption. Use the project-local approved handoff packet with revision and hash-verified references; the toolkit validator checks structure and integrity, not authenticity of approval. For meaningful visual review, compare actual state and viewport, and report missing evidence.
+For substantial UI work, identify approved frame/revision, component mappings, viewport and states (loading, empty, error, success) before implementation. If no design is approved, surface the gap and obtain approval for material choices. Verify accessibility and actual browser behavior; visual comparison with Figma is not the same as browser-to-browser regression. Baselines must be reviewed before adoption; compare matching browser context and never auto-update baselines or thresholds in verification. Missing or incompatible references are blocked. Use the project-local approved handoff packet with revision and hash-verified references; the toolkit validator checks structure and integrity, not authenticity of approval. For meaningful visual review, compare actual state and viewport, and report missing evidence.
 
 ## Definition of done
 

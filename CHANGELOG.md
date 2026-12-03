@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — M5 sandbox and client
+## Unreleased — M6 intelligent testing
+
+- Add deterministic Git/path-based test planning and conservative full fallback; plans never execute tests.
+- Add optional Pillow PNG comparator, draft baseline template and visual-regression skill; no automatic baseline updates.
+- Add 5 Node and 8 Python self-checks, workflow, map and pilot protocol. Live visual/CI trials pending.
+
+## M5 sandbox and client (merged)
+
+- User reported tested and approved; no detailed runtime logs supplied.
 
 - Add synthetic reference app, Compose sandbox and opt-in Playwright MCP config.
 - Add sandbox-management, exploratory-testing, client role, personas and structured report template.

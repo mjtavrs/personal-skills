@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "groups": {
+    "skills": [
+      "node",
+      "tooling/validators/validate-skills.mjs"
+    ],
+    "agents": [
+      "python",
+      "tooling/validators/validate-agents.py"
+    ],
+    "handoff": [
+      "node",
+      "tooling/validators/validate-handoff.mjs",
+      "--fixture",
+      "benchmarks/fixtures/design-handoff/manifest.json"
+    ],
+    "http": [
+      "node",
+      "--test",
+      "tooling/sandbox/fixture/server.test.mjs"
+    ],
+    "browser": [
+      "python",
+      "tooling/sandbox/smoke.py"
+    ],
+    "impact": [
+      "node",
+      "--test",
+      "tooling/testing/select-tests.test.mjs"
+    ],
+    "visual": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tooling/testing",
+      "-p",
+      "test_visual_compare.py"
+    ]
+  },
+  "full": [
+    "skills",
+    "agents",
+    "handoff",
+    "http",
+    "browser",
+    "impact",
+    "visual"
+  ],
+  "critical": [
+    "AGENTS.md",
+    "core/",
+    "agents/",
+    "templates/AGENTS.md",
+    ".gitattributes",
+    ".github/",
+    "tooling/testing/",
+    "tooling/sandbox/compose.yaml",
+    "tooling/sandbox/codex-mcp.example.toml"
+  ],
+  "rules": [
+    {
+      "paths": [
+        "benchmarks/fixtures/design-handoff/",
+        "tooling/validators/validate-handoff.mjs"
+      ],
+      "groups": [
+        "handoff"
+      ]
+    },
+    {
+      "paths": [
+        "tooling/sandbox/fixture/",
+        "tooling/sandbox/smoke.py"
+      ],
+      "groups": [
+        "http",
+        "browser"
+      ]
+    },
+    {
+      "paths": [
+        "tooling/validators/validate-skills.mjs"
+      ],
+      "groups": [
+        "skills"
+      ]
+    },
+    {
+      "paths": [
+        "tooling/validators/validate-agents.py"
+      ],
+      "groups": [
+        "agents"
+      ]
+    }
+  ]
+}
