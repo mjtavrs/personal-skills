@@ -1,0 +1,8 @@
+{
+  "model": "REPLACE_WITH_VERIFIED_MODEL",
+  "asOf": "REPLACE_WITH_RATE_DATE",
+  "inputPerMillion": null,
+  "cachedInputPerMillion": null,
+  "outputPerMillion": null,
+  "assumeNoCacheWrites": false
+}

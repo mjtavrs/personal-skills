@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "runId": "synthetic-example",
+      "case": "replace-with-case",
+      "variant": "A",
+      "contextKey": "replace-with-reviewed-context",
+      "usageScope": "controller-codex-adapters-only",
+      "tier": "T2",
+      "accepted": false,
+      "tokens": null,
+      "corrections": null,
+      "interventions": null,
+      "missedDefects": null,
+      "activeSeconds": null,
+      "wallSeconds": null,
+      "estimatedUSD": null
+    }
+  ]
+}

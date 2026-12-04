@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M7.1 — operational autonomy for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M7 was merged and user reports Windows tests passed. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
+**M8 — observability and benchmark for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M7.1 was merged and user reports tests passed. M8 adds usage collection, benchmark comparison and opt-in observed token thresholds. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
 
 ## Start here
 
@@ -18,10 +18,11 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Intelligent testing](workflows/intelligent-testing.md): test impact, full gates and approved visual baselines.
 - [Controlled autonomy](workflows/controlled-autonomy.md): bounded correction, protected criteria and human review.
 - [Operational autonomy](workflows/operational-autonomy.md): generate, preview, execute and resume reviewed contracts.
+- [Observability](tooling/autonomy/METRICS.md): usage, benchmark and advisory budgets.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M7.1)
+## Manual adoption (M8)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.

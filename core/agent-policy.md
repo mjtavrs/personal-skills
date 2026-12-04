@@ -25,6 +25,7 @@ M3–M5 supply six optional Codex definitions including Client; runtime verifica
 - M7.1 generates draft contracts from a proposal and reviewed project policy. Commands and budgets come from policy, not task prose. Resume only with explicit renewed authorization, checked checkpoint and confirmed stopped processes; keep cumulative attempts and time. No live Codex calls without verified permissions and approval.
 - Default to at most three autonomous correction cycles per segment; stop earlier on repeated failure, missing access, unclear criteria or budget exhaustion. A user can set a stricter cap.
 - M3 prohibits nested delegation; the main agent owns spawning and coordination. Start with one child at a time, at most two concurrent children for independent work. A concurrency cap is not a token budget. Record usage if the runtime exposes it; report unavailable metrics rather than estimating them as measured.
+- M8 observed token thresholds are optional cumulative between-invocation guards, not hard limits. Stop on incomplete usage when metered; never silently renew a budget. Review recommendations before changing policy.
 - Review findings before changing code. Do not let reviewers quietly change criteria or self-approve critical work.
 
 ## Safety and human approvals

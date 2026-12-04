@@ -13,4 +13,6 @@ Use the [design-to-code workflow](design-to-code.md) for significant UI changes:
 
 For T2/T3, delegate an architect only if planning needs separate expertise, a developer only for a bounded work package, a reviewer for independent findings, and QA when validation scope warrants it. Prefer the main agent for routine implementation and deterministic test runs. Delegate design-reviewer only for meaningful visual uncertainty after implementation. Delegate Client only with verified browser-only parent capabilities and a bounded persona. Do not spawn all roles automatically. See [Codex adapters](../agents/codex/README.md).
 
+Use [observability](../tooling/autonomy/METRICS.md) for measured usage and matched benchmark comparisons; advisory budgets do not override approved policy.
+
 Apply [quality gates](../core/quality-gates.md) and [agent policy](../core/agent-policy.md). The presence of a workflow does not imply that supporting agents or automation are installed.
