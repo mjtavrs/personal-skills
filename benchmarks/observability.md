@@ -1,0 +1,7 @@
+# M8 benchmark protocol
+
+Authoring validation: 14 new synthetic tests passed on Linux, including three integrated controller cases; no live Codex session or billing data used. Windows and real runtime validation remain pending.
+
+Use a disposable project and fixed task/criteria/base revision. A: single agent baseline; B: design-first; C: agent-assisted controlled workflow. Match model, reasoning effort, tools, environment, data, quality gates and usage scope. Reset the workspace between runs, alternate order, record every run including failures and review final implementation independently against unchanged criteria. Record total wall time including human pauses, active controller time, interventions, defects missed, acceptance, and actual usage if available. Controller-only logs cannot establish total end-to-end consumption; measure excluded sessions separately or do not compare unmatched scopes. Record price model/date and assumptions for estimates.
+
+Use the [benchmark manifest](../templates/benchmark-runs.json) and [collector](../tooling/autonomy/METRICS.md). Report sample counts, acceptance rate, medians, cost/tokens per accepted including failed attempts and missing values. Treat recommendations as provisional; do not optimize token count at the expense of quality or hide failures. Five accepted samples is a minimum heuristic, not proof of significance. Run a live pilot before claiming savings. No automatic changes to approved policy.

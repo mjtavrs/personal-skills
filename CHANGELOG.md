@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — M7.1 operational autonomy
+## Unreleased — M8 observability and benchmark
+
+- Add fresh-turn usage collector, checkpoint chain aggregation, optional API-equivalent estimates and matched benchmark comparisons.
+- Add cumulative observed token threshold between adapter calls, inherited on resume, and advisory budget recommendations.
+- Add 14 synthetic tests and benchmark/pricing templates; live usage and savings not verified.
+
+## M7.1 operational autonomy (merged)
+
+- User reports tests passed.
 
 - Add reviewed-policy contract compiler, task-contract skill, and per-tier defaults.
 - Add checkpoint/resume with explicit authorization, matching declared file hashes, cumulative history and single-use claims.

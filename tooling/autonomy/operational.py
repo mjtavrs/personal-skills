@@ -7,6 +7,7 @@ import tempfile
 import time
 
 from run_task import Blocked, Controller, digest, load_config, require
+from metrics import chain, check_budget, usage_report
 
 DEFAULTS = {'T1': (1, 600, 120), 'T2': (3, 1800, 300)}
 
@@ -56,6 +57,8 @@ class Segment(Controller):
         self.previous = None
         self.prior_attempts = 0
         self.prior_seconds = 0
+        self.token_cap = None
+        self.prior_segments = []
 
     def snapshot(self):
         paths = set(self.protected) | self.editable
@@ -81,6 +84,23 @@ class Segment(Controller):
         if not self.failures:
             self.failures = [{'id': 'resume-interruption', 'log': checkpoint.name, 'evidenceDirectory': str(checkpoint.parent)}]
         self.corrections = 1
+
+    def configure_budget(self, checkpoint, requested):
+        inherited = read_json(checkpoint).get('maxObservedTokens') if checkpoint else None
+        self.token_cap = inherited if requested is None else requested
+        if self.token_cap is not None:
+            require(type(self.token_cap) is int and self.token_cap > 0, 'Invalid observed token cap')
+            if checkpoint:
+                self.prior_segments = [(path.parent, data['events']) for path, data in chain(self.output.parent.resolve(), checkpoint)]
+                check_budget(self.prior_segments, self.token_cap)
+
+    def adapter(self, role, failures):
+        if self.token_cap is not None:
+            check_budget(self.prior_segments + [(self.output, self.events)], self.token_cap)
+        result = super().adapter(role, failures)
+        if self.token_cap is not None:
+            require(usage_report(self.prior_segments + [(self.output, self.events)])['complete'], 'Observed token budget: usage incomplete; stop before next invocation')
+        return result
 
     def run(self):
         seen = set()
@@ -113,14 +133,18 @@ class Segment(Controller):
         intact = bool(files) and all(files.get(str(p)) == value for p, value in self.protected.items())
         # Only retry known operational stops; boundary violations or bad reports need a new reviewed run.
         resumable = status == 'blocked' and intact and reason is not None and (
-            reason.startswith(('Repeated failure set:', 'Correction limit exhausted', 'Task time budget exhausted')) or reason.endswith(' unavailable or timed out'))
+            reason.startswith(('Repeated failure set:', 'Correction limit exhausted', 'Task time budget exhausted', 'Observed token budget reached')) or reason.endswith(' unavailable or timed out'))
         result = dict(version=1, status=status, reason=reason, root=str(self.root), files=files,
                       resumable=resumable, previous=self.previous, failures=self.failures,
                       corrections=self.corrections, totalDeveloperAttempts=self.prior_attempts + attempts,
                       totalCorrections=max(0, self.prior_attempts + attempts - 1),
                       totalSeconds=round(self.prior_seconds + elapsed, 3), events=self.events,
                       budget={key: self.data[key] for key in ('maxCorrections', 'maxSeconds', 'stepSeconds')},
-                      releaseApproved=False)
+                      releaseApproved=False, maxObservedTokens=self.token_cap)
+        if self.token_cap is not None:
+            observed = usage_report(self.prior_segments + [(self.output, self.events)])
+            result['observedUsage'] = observed
+            result['observedBudgetReached'] = observed['observedTokens'] is not None and observed['observedTokens'] >= self.token_cap
         write_new(self.output / 'checkpoint.json', result)
         return result
 
@@ -136,6 +160,7 @@ def main():
         for arg in ('root', 'config', 'output'):
             run.add_argument(arg)
         run.add_argument('--execute', action='store_true')
+        run.add_argument('--max-observed-tokens', type=int, help='Optional cumulative adapter token threshold; checked between invocations')
         if name == 'resume':
             run.add_argument('--checkpoint', required=True)
             run.add_argument('--reason', required=True)
@@ -157,8 +182,9 @@ def main():
             checkpoint = Path(args.checkpoint).resolve(strict=True)
             require(args.confirm_stopped, 'Confirm previous processes are stopped and workspace inspected')
             segment.restore(checkpoint, args.reason, args.corrections, args.seconds, args.step)
+        segment.configure_budget(checkpoint, args.max_observed_tokens)
         if not args.execute:
-            print(json.dumps({'status': 'preview', 'previous': segment.previous, 'contract': segment.data}))
+            print(json.dumps({'status': 'preview', 'previous': segment.previous, 'contract': segment.data, 'maxObservedTokens': segment.token_cap}))
             return 0
         if checkpoint:
             # Exclusive claim in the operator-owned evidence directory; no silent replay.
