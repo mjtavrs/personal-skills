@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M8 — observability and benchmark for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M7.1 was merged and user reports tests passed. M8 adds usage collection, benchmark comparison and opt-in observed token thresholds. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
+**M9 — distribution and CLI for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M8 was merged and user reports tests passed. M9 adds a local version-pinned modular installer. M8 adds usage collection, benchmark comparison and opt-in observed token thresholds. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
 
 ## Start here
 
@@ -19,10 +19,15 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Controlled autonomy](workflows/controlled-autonomy.md): bounded correction, protected criteria and human review.
 - [Operational autonomy](workflows/operational-autonomy.md): generate, preview, execute and resume reviewed contracts.
 - [Observability](tooling/autonomy/METRICS.md): usage, benchmark and advisory budgets.
+- [Distribution CLI](tooling/distribution/README.md): pinned install, update, conflicts and doctor.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M8)
+## CLI adoption (M9)
+
+Use [the distribution CLI](tooling/distribution/README.md) to install reviewed profiles and modules into a disposable consumer first. All mutations preview by default. No remote package is published; no runtime configuration is automatically authorized.
+
+## Manual adoption (alternative)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.
@@ -32,7 +37,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 6. Optionally install selected [Codex agent adapters](agents/codex/README.md); confirm named discovery, actual permissions and the baseline before delegating.
 7. Validate discovery and run a small task before adopting the toolkit more broadly.
 
-No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [operational setup](tooling/autonomy/OPERATIONAL.md), [controller setup](tooling/autonomy/README.md), [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
+No agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [operational setup](tooling/autonomy/OPERATIONAL.md), [controller setup](tooling/autonomy/README.md), [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
 
 ## Design
 

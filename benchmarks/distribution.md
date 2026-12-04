@@ -1,0 +1,5 @@
+# M9 distribution pilot
+
+Authoring validation: Node v22.16.0 and Git 2.47.3 on Linux. 11 distribution tests passed; offline npm pack/global install in temporary prefix and command help succeeded. Source Git fixtures contain synthetic content, not consumer code. The real catalog paths must exist at the reviewed commit. No live Codex call, npm publication, consumer project modification or Windows/macOS run occurred.
+
+Before rollout, use a disposable consumer with existing AGENTS.md and .codex/config.toml. Follow the [CLI instructions](../tooling/distribution/README.md), check preview has no writes, install minimal or appropriate profile, add optional modules, inspect lock and doctor. Test update against another reviewed commit, a locally edited managed file and an unmanaged collision; preserve project-owned files. Run on Windows and macOS; check Git checkout line endings and npm shims. Verify actual Codex discovery and one authorized bounded task separately. Record exact source revision, platform, commands, exit status, file hashes and blockers. Do not install in production projects until the pilot is reviewed.
