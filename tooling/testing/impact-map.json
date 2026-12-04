@@ -47,7 +47,7 @@
       "-s",
       "tooling/autonomy",
       "-p",
-      "test_run_task.py"
+      "test_*.py"
     ]
   },
   "full": [

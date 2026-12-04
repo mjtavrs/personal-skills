@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "protected": [
+    "tests/acceptance.test.ts",
+    "tooling/testing/impact-map.json"
+  ],
+  "developer": [
+    "C:/PATH/python.exe",
+    "C:/TRUSTED/tooling/autonomy/codex_adapter.py",
+    "--role",
+    "developer",
+    "--codex",
+    "C:/PATH/codex.exe",
+    "--codex-home",
+    "C:/PRIVATE/codex-developer",
+    "--verified-pilot"
+  ],
+  "reviewer": [
+    "C:/PATH/python.exe",
+    "C:/TRUSTED/tooling/autonomy/codex_adapter.py",
+    "--role",
+    "reviewer",
+    "--codex",
+    "C:/PATH/codex.exe",
+    "--codex-home",
+    "C:/PRIVATE/codex-reviewer",
+    "--verified-pilot"
+  ],
+  "checks": {
+    "target": [
+      "REPLACE_WITH_REVIEWED_TARGET_COMMAND"
+    ],
+    "full": [
+      "REPLACE_WITH_REVIEWED_FULL_COMMAND"
+    ]
+  },
+  "budgets": {
+    "T1": {
+      "maxCorrections": 1,
+      "maxSeconds": 600,
+      "stepSeconds": 120
+    },
+    "T2": {
+      "maxCorrections": 3,
+      "maxSeconds": 1800,
+      "stepSeconds": 300
+    }
+  }
+}

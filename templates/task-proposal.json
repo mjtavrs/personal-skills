@@ -1,0 +1,12 @@
+{
+  "tier": "T2",
+  "task": "Replace with approved bounded task",
+  "criteria": "docs/acceptance.md",
+  "editable": [
+    "src/example.ts"
+  ],
+  "protected": [],
+  "iteration": [
+    "target"
+  ]
+}

@@ -1,5 +1,7 @@
 # Controlled autonomy — M7
 
+For M7.1 contract generation, Codex CLI adapter and explicit checkpoint resume, see [operational autonomy](operational-autonomy.md).
+
 Default to direct execution for trivial/routine work. Use this opt-in controller for bounded noncritical tasks with an approved scope, real permissions and clear acceptance criteria. T3 uses the manual critical workflow.
 
 1. Human/orchestrator reviews acceptance criteria, source scope, protected paths (including tests, baselines, maps and adapters), all required checks and independent reviewer. Prepare disposable environment using M5 policy. Preview the [task template](../templates/autonomy-task.json).

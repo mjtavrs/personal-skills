@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M7 — controlled autonomy for review.** Governance, 17 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller. M6 was merged and user reports Windows tests passed. Live Codex adapters, browser baselines and consumer CI trials remain pending.
+**M7.1 — operational autonomy for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M7 was merged and user reports Windows tests passed. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
 
 ## Start here
 
@@ -17,10 +17,11 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Sandbox and Client Agent](workflows/sandbox-client.md): disposable reference, personas, exploration and reports.
 - [Intelligent testing](workflows/intelligent-testing.md): test impact, full gates and approved visual baselines.
 - [Controlled autonomy](workflows/controlled-autonomy.md): bounded correction, protected criteria and human review.
+- [Operational autonomy](workflows/operational-autonomy.md): generate, preview, execute and resume reviewed contracts.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M7)
+## Manual adoption (M7.1)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.
@@ -30,7 +31,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 6. Optionally install selected [Codex agent adapters](agents/codex/README.md); confirm named discovery, actual permissions and the baseline before delegating.
 7. Validate discovery and run a small task before adopting the toolkit more broadly.
 
-No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [controller setup](tooling/autonomy/README.md), [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
+No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [operational setup](tooling/autonomy/OPERATIONAL.md), [controller setup](tooling/autonomy/README.md), [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
 
 ## Design
 

@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — M7 controlled autonomy
+## Unreleased — M7.1 operational autonomy
+
+- Add reviewed-policy contract compiler, task-contract skill, and per-tier defaults.
+- Add checkpoint/resume with explicit authorization, matching declared file hashes, cumulative history and single-use claims.
+- Add opt-in structured Codex CLI adapter and private event logs; nine synthetic/mock tests passed. Real CLI pilot pending.
+- Add M7.1 to roadmap; defer measured adaptive/token budgets to M8.
+
+## M7 controlled autonomy (merged)
+
+- User reports tests passed.
 
 - Add opt-in local task controller, runtime-neutral developer/reviewer contract, protected-input checks, full local gates and bounded corrections.
 - Add task template, workflow, pilot protocol and 12 synthetic subprocess cases. Live adapters, OS isolation and token accounting remain separate work.
