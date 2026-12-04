@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "modules": {
+    "core": {
+      "requires": [],
+      "files": [
+        {"from":"skills/brainstorm-preflight/SKILL.md","to":".agents/skills/brainstorm-preflight/SKILL.md"},
+        {"from":"skills/planning-architect/SKILL.md","to":".agents/skills/planning-architect/SKILL.md"},
+        {"from":"skills/clean-code-editor/SKILL.md","to":".agents/skills/clean-code-editor/SKILL.md"},
+        {"from":"skills/systematic-debugging/SKILL.md","to":".agents/skills/systematic-debugging/SKILL.md"},
+        {"from":"skills/code-review/SKILL.md","to":".agents/skills/code-review/SKILL.md"},
+        {"from":"skills/test-impact-analysis/SKILL.md","to":".agents/skills/test-impact-analysis/SKILL.md"},
+        {"from":"agents/codex/architect.toml","to":".codex/agents/architect.toml"},
+        {"from":"agents/codex/developer.toml","to":".codex/agents/developer.toml"},
+        {"from":"agents/codex/code-reviewer.toml","to":".codex/agents/code-reviewer.toml"},
+        {"from":"agents/codex/qa-engineer.toml","to":".codex/agents/qa-engineer.toml"},
+        {"from":"core/principles.md","to":".pskills/core/principles.md"},
+        {"from":"core/quality-gates.md","to":".pskills/core/quality-gates.md"},
+        {"from":"core/agent-policy.md","to":".pskills/core/agent-policy.md"},
+        {"from":"workflows/README.md","to":".pskills/workflows/README.md"},
+        {"from":"tooling/distribution/PROJECT-INSTRUCTIONS.md","to":".pskills/PROJECT-INSTRUCTIONS.md"}
+      ]
+    },
+    "backend": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/domain-data-modeler/SKILL.md","to":".agents/skills/domain-data-modeler/SKILL.md"},
+        {"from":"skills/secure-backend-review/SKILL.md","to":".agents/skills/secure-backend-review/SKILL.md"},
+        {"from":"skills/privacy-compliance-review/SKILL.md","to":".agents/skills/privacy-compliance-review/SKILL.md"}
+      ]
+    },
+    "resilience": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/resilience-engineering/SKILL.md","to":".agents/skills/resilience-engineering/SKILL.md"}
+      ]
+    },
+    "performance": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/performance-optimization/SKILL.md","to":".agents/skills/performance-optimization/SKILL.md"}
+      ]
+    },
+    "design-to-code": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/design-handoff/SKILL.md","to":".agents/skills/design-handoff/SKILL.md"},
+        {"from":"skills/figma-to-code/SKILL.md","to":".agents/skills/figma-to-code/SKILL.md"},
+        {"from":"skills/ux-flow-critic/SKILL.md","to":".agents/skills/ux-flow-critic/SKILL.md"},
+        {"from":"agents/codex/design-reviewer.toml","to":".codex/agents/design-reviewer.toml"},
+        {"from":"workflows/design-to-code.md","to":".pskills/workflows/design-to-code.md"},
+        {"from":"templates/design-handoff.json","to":".pskills/templates/design-handoff.json"},
+        {"from":"templates/design-handoff.md","to":".pskills/templates/design-handoff.md"},
+        {"from":"profiles/figma-mcp.md","to":".pskills/profiles/figma-mcp.md"},
+        {"from":"tooling/validators/validate-handoff.mjs","to":".pskills/tooling/validators/validate-handoff.mjs"},
+        {"from":"benchmarks/design-to-code.md","to":".pskills/benchmarks/design-to-code.md"},
+        {"from":"benchmarks/fixtures/design-handoff/manifest.json","to":".pskills/benchmarks/fixtures/design-handoff/manifest.json"},
+        {"from":"benchmarks/fixtures/design-handoff/reference.svg","to":".pskills/benchmarks/fixtures/design-handoff/reference.svg"}
+      ]
+    },
+    "sandbox-client": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/sandbox-management/SKILL.md","to":".agents/skills/sandbox-management/SKILL.md"},
+        {"from":"skills/exploratory-testing/SKILL.md","to":".agents/skills/exploratory-testing/SKILL.md"},
+        {"from":"agents/codex/client.toml","to":".codex/agents/client.toml"},
+        {"from":"workflows/sandbox-client.md","to":".pskills/workflows/sandbox-client.md"},
+        {"from":"templates/client-personas.md","to":".pskills/templates/client-personas.md"},
+        {"from":"templates/client-report.md","to":".pskills/templates/client-report.md"},
+        {"from":"tooling/sandbox/README.md","to":".pskills/tooling/sandbox/README.md"},
+        {"from":"tooling/sandbox/.gitignore","to":".pskills/tooling/sandbox/.gitignore"},
+        {"from":"tooling/sandbox/compose.yaml","to":".pskills/tooling/sandbox/compose.yaml"},
+        {"from":"tooling/sandbox/codex-mcp.example.toml","to":".pskills/tooling/sandbox/codex-mcp.example.toml"},
+        {"from":"tooling/sandbox/smoke.py","to":".pskills/tooling/sandbox/smoke.py"},
+        {"from":"tooling/sandbox/fixture/server.mjs","to":".pskills/tooling/sandbox/fixture/server.mjs"},
+        {"from":"tooling/sandbox/fixture/index.html","to":".pskills/tooling/sandbox/fixture/index.html"},
+        {"from":"tooling/sandbox/fixture/server.test.mjs","to":".pskills/tooling/sandbox/fixture/server.test.mjs"},
+        {"from":"benchmarks/sandbox-client.md","to":".pskills/benchmarks/sandbox-client.md"}
+      ]
+    },
+    "intelligent-testing": {
+      "requires": ["core"],
+      "files": [
+        {"from":"skills/visual-regression/SKILL.md","to":".agents/skills/visual-regression/SKILL.md"},
+        {"from":"workflows/intelligent-testing.md","to":".pskills/workflows/intelligent-testing.md"},
+        {"from":"templates/visual-baseline.json","to":".pskills/templates/visual-baseline.json"},
+        {"from":"tooling/testing/README.md","to":".pskills/tooling/testing/README.md"},
+        {"from":"tooling/testing/select-tests.mjs","to":".pskills/tooling/testing/select-tests.mjs"},
+        {"from":"tooling/testing/select-tests.test.mjs","to":".pskills/tooling/testing/select-tests.test.mjs"},
+        {"from":"tooling/testing/visual_compare.py","to":".pskills/tooling/testing/visual_compare.py"},
+        {"from":"tooling/testing/test_visual_compare.py","to":".pskills/tooling/testing/test_visual_compare.py"},
+        {"from":"tooling/testing/.gitignore","to":".pskills/tooling/testing/.gitignore"},
+        {"from":"benchmarks/intelligent-testing.md","to":".pskills/benchmarks/intelligent-testing.md"}
+      ]
+    },
+    "controlled-autonomy": {
+      "requires": ["intelligent-testing"],
+      "files": [
+        {"from":"workflows/controlled-autonomy.md","to":".pskills/workflows/controlled-autonomy.md"},
+        {"from":"templates/autonomy-task.json","to":".pskills/templates/autonomy-task.json"},
+        {"from":"tooling/autonomy/README.md","to":".pskills/tooling/autonomy/README.md"},
+        {"from":"tooling/autonomy/.gitignore","to":".pskills/tooling/autonomy/.gitignore"},
+        {"from":"tooling/autonomy/run_task.py","to":".pskills/tooling/autonomy/run_task.py"},
+        {"from":"tooling/autonomy/test_run_task.py","to":".pskills/tooling/autonomy/test_run_task.py"},
+        {"from":"benchmarks/controlled-autonomy.md","to":".pskills/benchmarks/controlled-autonomy.md"}
+      ]
+    },
+    "operational-autonomy": {
+      "requires": ["controlled-autonomy"],
+      "files": [
+        {"from":"skills/task-contract/SKILL.md","to":".agents/skills/task-contract/SKILL.md"},
+        {"from":"workflows/operational-autonomy.md","to":".pskills/workflows/operational-autonomy.md"},
+        {"from":"templates/task-proposal.json","to":".pskills/templates/task-proposal.json"},
+        {"from":"templates/autonomy-policy.json","to":".pskills/templates/autonomy-policy.json"},
+        {"from":"tooling/autonomy/OPERATIONAL.md","to":".pskills/tooling/autonomy/OPERATIONAL.md"},
+        {"from":"tooling/autonomy/operational.py","to":".pskills/tooling/autonomy/operational.py"},
+        {"from":"tooling/autonomy/codex_adapter.py","to":".pskills/tooling/autonomy/codex_adapter.py"},
+        {"from":"tooling/autonomy/test_operational.py","to":".pskills/tooling/autonomy/test_operational.py"},
+        {"from":"tooling/autonomy/metrics.py","to":".pskills/tooling/autonomy/metrics.py"},
+        {"from":"tooling/autonomy/METRICS.md","to":".pskills/tooling/autonomy/METRICS.md"},
+        {"from":"tooling/autonomy/test_metrics.py","to":".pskills/tooling/autonomy/test_metrics.py"},
+        {"from":"tooling/autonomy/test_metered.py","to":".pskills/tooling/autonomy/test_metered.py"},
+        {"from":"templates/benchmark-runs.json","to":".pskills/templates/benchmark-runs.json"},
+        {"from":"templates/usage-pricing.json","to":".pskills/templates/usage-pricing.json"},
+        {"from":"benchmarks/operational-autonomy.md","to":".pskills/benchmarks/operational-autonomy.md"},
+        {"from":"benchmarks/observability.md","to":".pskills/benchmarks/observability.md"}
+      ]
+    }
+  },
+  "profiles": {
+    "minimal": [
+      "core"
+    ],
+    "web": [
+      "core",
+      "design-to-code",
+      "intelligent-testing"
+    ],
+    "nextjs-nestjs": [
+      "backend",
+      "design-to-code",
+      "intelligent-testing",
+      "performance"
+    ],
+    "electron": [
+      "backend",
+      "resilience",
+      "design-to-code",
+      "intelligent-testing"
+    ],
+    "php": [
+      "backend",
+      "design-to-code",
+      "intelligent-testing"
+    ],
+    "data-intensive": [
+      "backend",
+      "performance",
+      "resilience",
+      "intelligent-testing"
+    ],
+    "full": [
+      "core",
+      "backend",
+      "resilience",
+      "performance",
+      "design-to-code",
+      "sandbox-client",
+      "intelligent-testing",
+      "controlled-autonomy",
+      "operational-autonomy"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "personal-skills-cli",
+  "version": "3.0.0-dev.9",
+  "private": true,
+  "type": "module",
+  "bin": { "pskills": "tooling/distribution/cli.mjs" },
+  "files": ["tooling/distribution/cli.mjs", "tooling/distribution/installer.mjs"],
+  "engines": { "node": ">=18.3" },
+  "scripts": { "test:distribution": "node --test tooling/distribution/installer.test.mjs" }
+}
