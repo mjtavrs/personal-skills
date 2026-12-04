@@ -25,6 +25,7 @@ Do not assume missing constraints. Inspect repository evidence and ask only mate
 - Protect data and credentials, validate untrusted inputs, enforce authorization server-side where applicable, and isolate exploration from production. Only delegate Client Agent with verified browser-only parent permissions, disposable synthetic state, fixed criteria and explicit action/time budgets.
 - Critical or irreversible actions, deployments, merges and material product decisions need explicit authorization. Preserve unrelated changes.
 - Default to Delivery Mode; switch to Learning Mode on request. Limit autonomous correction to three cycles unless the user sets a different cap. Stop on repeated failures or blockers. Use the optional M7 controller only for reviewed noncritical tasks, with trusted commands, verified isolation, protected files and explicit execution; never treat a ready status as release approval.
+- When the optional M7.1 workflow is installed and authorized, generate a draft task proposal using task-contract and compile against the reviewed project policy; never invent commands or silently resume a blocked task. Inspect evidence, preserve history and request approval for a renewed budget.
 - Use Conventional Commits when committing is authorized. Do not assume permission to commit, push or merge.
 
 ## Delivery format

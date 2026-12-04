@@ -1,5 +1,7 @@
 # Controlled autonomy controller — M7
 
+M7.1 adds a compiler, checkpoint resume and opt-in CLI adapter: see [operational setup](OPERATIONAL.md). This original M7 entry point remains unchanged.
+
 Python 3.11+; standard library only. Runs an initial implementation, targeted checks, all configured checks, and independent review; corrects on failed checks or review findings within a hard correction-count bound. The executable controller is opt-in and uses trusted local commands, not an agent runtime or security sandbox.
 
 ## Test without model calls
@@ -32,7 +34,7 @@ Developer and reviewer are distinct reviewed argv commands, each reading one JSO
 
 Developer: {"status":"done"} or {"status":"blocked"}; optional concise summary. Reviewer: {"status":"pass","findings":[]} or {"status":"fail","findings":["stable-id"]} or {"status":"blocked"}. Include concise reproduction/expected/actual in an optional details field; keep stable finding IDs across retries. The reviewer must be independently configured read-only, not merely instructed. An identical command array is rejected, but different arrays are not proof of independence. The reviewer examines the actual change and criteria; a passing JSON report is not a release approval.
 
-For Codex CLI, a project-specific adapter can use the official [non-interactive exec mode](https://learn.chatgpt.com/docs/non-interactive-mode) with stdin, a role-specific prompt and --output-schema, then validate the final JSON response. See [Codex CLI flags](https://learn.chatgpt.com/docs/cli/reference). Use independently restricted fresh sessions (developer workspace-write; reviewer read-only), verify approval settings, disable nested delegation and unrelated MCP/connectors, and verify installed CLI behavior before enabling. The JSON protocol is runtime-neutral; no direct Codex CLI adapter is shipped or tested in M7. The deterministic test adapters are not LLMs. A future adapter may record usage without conflating cached input or reasoning tokens.
+For Codex CLI, a project-specific adapter can use the official [non-interactive exec mode](https://learn.chatgpt.com/docs/non-interactive-mode) with stdin, a role-specific prompt and --output-schema, then validate the final JSON response. See [Codex CLI flags](https://learn.chatgpt.com/docs/cli/reference). Use independently restricted fresh sessions (developer workspace-write; reviewer read-only), verify approval settings, disable nested delegation and unrelated MCP/connectors, and verify installed CLI behavior before enabling. The JSON protocol is runtime-neutral; no direct Codex CLI adapter is shipped or tested in M7 itself; M7.1 adds an adapter whose live pilot remains pending. The deterministic test adapters are not LLMs. A future adapter may record usage without conflating cached input or reasoning tokens.
 
 ## Control and evidence
 
