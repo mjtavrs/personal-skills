@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — M8 observability and benchmark
+## Unreleased — M9 distribution and CLI
+
+- Add local npm CLI, explicit Git pin, dependency-resolved modules/profiles, preview/diff, lock and byte-integrity doctor.
+- Preserve project instructions/config; block collisions, local drift and removals. Add 11 synthetic Git tests and offline package smoke.
+- No remote publication, automatic runtime config or Windows/macOS validation yet.
+
+## M8 observability and benchmark (merged)
+
+- User reports tests passed.
 
 - Add fresh-turn usage collector, checkpoint chain aggregation, optional API-equivalent estimates and matched benchmark comparisons.
 - Add cumulative observed token threshold between adapter calls, inherited on resume, and advisory budget recommendations.
