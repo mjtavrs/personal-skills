@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M6 — intelligent testing for review.** Governance, 17 portable skills, six optional Codex roles, design handoff, disposable sandbox, deterministic test planning and PNG comparison. M5 was merged and user-reported tested/approved; detailed runtime evidence has not been supplied. Live visual baseline and consumer CI trials remain pending.
+**M7 — controlled autonomy for review.** Governance, 17 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller. M6 was merged and user reports Windows tests passed. Live Codex adapters, browser baselines and consumer CI trials remain pending.
 
 ## Start here
 
@@ -16,10 +16,11 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Design-to-code workflow](workflows/design-to-code.md): approved packet, optional Figma MCP and visual review.
 - [Sandbox and Client Agent](workflows/sandbox-client.md): disposable reference, personas, exploration and reports.
 - [Intelligent testing](workflows/intelligent-testing.md): test impact, full gates and approved visual baselines.
+- [Controlled autonomy](workflows/controlled-autonomy.md): bounded correction, protected criteria and human review.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## Manual adoption (M6)
+## Manual adoption (M7)
 
 1. Review a specific commit of this repository and record its SHA in your project documentation.
 2. Copy the project template to a new project's root AGENTS.md; if the file exists, reconcile the instructions manually rather than overwriting it.
@@ -29,7 +30,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 6. Optionally install selected [Codex agent adapters](agents/codex/README.md); confirm named discovery, actual permissions and the baseline before delegating.
 7. Validate discovery and run a small task before adopting the toolkit more broadly.
 
-No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
+No installer, agent runtime, model access, CI integration or Figma connection is provisioned by these instructions. See [controller setup](tooling/autonomy/README.md), [test tooling](tooling/testing/README.md) and [sandbox setup](tooling/sandbox/README.md) for opt-in local execution. For optional Figma setup see [profile](profiles/figma-mcp.md) and [pilot](benchmarks/design-to-code.md).
 
 ## Design
 
@@ -41,7 +42,7 @@ No installer, agent runtime, model access, CI integration or Figma connection is
 | workflows/ | Task routing and workflow recipes |
 | profiles/ | Project-specific context guidance |
 | templates/ | Reusable project instructions and artifacts |
-| tooling/ | Static validators, sandbox reference, test selector and visual comparator |
+| tooling/ | Static validators, sandbox, test selector, visual comparator and correction controller |
 | benchmarks/ | Routing evaluation cases; live benchmarks planned |
 
 M2 removes the legacy root paths; see the [migration catalog](skills/README.md). Run `node tooling/validators/validate-skills.mjs` (Node.js 18+) for the repository's static validation. [Routing evaluations](benchmarks/skill-routing.md) are designed but not yet executed in agent runtimes. The toolkit does not require paid services, but model usage and external tools may have their own limits or costs.

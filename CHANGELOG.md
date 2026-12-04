@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — M6 intelligent testing
+## Unreleased — M7 controlled autonomy
+
+- Add opt-in local task controller, runtime-neutral developer/reviewer contract, protected-input checks, full local gates and bounded corrections.
+- Add task template, workflow, pilot protocol and 12 synthetic subprocess cases. Live adapters, OS isolation and token accounting remain separate work.
+
+## M6 intelligent testing (merged)
+
+- User reports Windows tests passed.
 
 - Add deterministic Git/path-based test planning and conservative full fallback; plans never execute tests.
 - Add optional Pillow PNG comparator, draft baseline template and visual-regression skill; no automatic baseline updates.

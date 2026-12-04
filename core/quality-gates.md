@@ -27,4 +27,4 @@ For substantial UI work, identify approved frame/revision, component mappings, v
 
 ## Definition of done
 
-Acceptance criteria are satisfied with evidence; no unresolved blocking findings; required checks pass; any exceptions are explicitly accepted by a human without misrepresenting test status. Report limitations and follow-up work. A task may be implemented but not release-ready.
+Acceptance criteria are satisfied with evidence; no unresolved blocking findings; required checks pass; any exceptions are explicitly accepted by a human without misrepresenting test status. Report limitations and follow-up work. A task may be implemented but not release-ready. The M7 ready_for_human_review status means configured local commands and review passed; required CI and human approvals remain separate. A blocked controller run is not a pass.

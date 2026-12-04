@@ -1,0 +1,7 @@
+# Controlled autonomy evaluation — M7
+
+Authoring checks: Python 3.13.5 on Linux; 12 test cases passed across two invocations (the first invocation hit the external tool timeout after eight completed cases; reran the remaining reviewer-mutation, timeout and T3 cases separately; existing-evidence test passed in the first invocation). The tests use real subprocesses and synthetic temporary projects, not live model calls. See [test instructions](../tooling/autonomy/README.md). Windows and actual Codex adapters remain pending.
+
+For a live pilot, choose a bounded noncritical defect in a disposable project and fix acceptance criteria, base revision, test map, full gates, scope, permissions and budgets before starting. Run the same task with manual single-agent workflow and opt-in controller with independently configured adapters. Record correction count, termination reason, commands, exit status, elapsed time, human interventions, model usage where available and final CI/acceptance evidence. Do not claim token savings before measuring all sessions and failure cases.
+
+Inject a repeatable synthetic failure, protected-file mutation, timeout and invalid reviewer output in a fixture; verify no subsequent developer call on blocked states. Verify actual sandbox permissions and descendant cleanup separately before running unattended. Preserve logs privately, record unavailable metrics and never alter acceptance criteria to force a pass. M8 consolidates measurements.
