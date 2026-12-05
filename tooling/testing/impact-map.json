@@ -48,6 +48,11 @@
       "tooling/autonomy",
       "-p",
       "test_*.py"
+    ],
+    "distribution": [
+      "node",
+      "--test",
+      "tooling/distribution/installer.test.mjs"
     ]
   },
   "full": [
@@ -58,7 +63,8 @@
     "browser",
     "impact",
     "visual",
-    "autonomy"
+    "autonomy",
+    "distribution"
   ],
   "critical": [
     "AGENTS.md",
@@ -70,7 +76,9 @@
     "tooling/testing/",
     "tooling/sandbox/compose.yaml",
     "tooling/sandbox/codex-mcp.example.toml",
-    "tooling/autonomy/"
+    "tooling/autonomy/",
+    "tooling/distribution/",
+    "package.json"
   ],
   "rules": [
     {

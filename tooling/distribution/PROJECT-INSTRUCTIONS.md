@@ -1,0 +1,7 @@
+# Personal Skills — installed project instructions
+
+Read the project's root AGENTS.md for local context and requirements. Use [principles](core/principles.md), [quality gates](core/quality-gates.md) and [agent policy](core/agent-policy.md). Read only relevant sections. Classify risk before choosing a workflow. For T0/T1 prefer the main agent; for T2/T3 plan and review according to risk. Never bypass release checks or actual permissions. Preserve unrelated changes and use Conventional Commits only when authorized.
+
+Use installed skills and roles only when available and relevant. The root AGENTS.md should explicitly reference this file; installation alone does not prove runtime discovery. Optional workflows and tools are under .pskills/workflows and .pskills/tooling, depending on selected modules. Consult the trusted toolkit checkout for full docs or links to modules not installed. Record local architecture, commands, constraints, criteria and approved policies in project-owned files, not in managed copies.
+
+Do not assume a sandbox, MCP, model login, or CI is configured. Use isolated synthetic data for browser exploration, independently restricted reviewer sessions and actual operator-verified permissions. For operational autonomy, generate a draft proposal against a reviewed private policy; obtain explicit execution/resume authorization. Keep logs and checkpoints outside the writable workspace. Never silently rebaseline, weaken tests, renew token budgets or claim unmeasured savings. Ready for review is not release approval.

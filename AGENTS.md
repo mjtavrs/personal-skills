@@ -1,4 +1,4 @@
-# AGENTS.md — Personal Skills v3.0 (observability and benchmark)
+# AGENTS.md — Personal Skills v3.0 (distribution and CLI)
 
 This file governs maintenance of this repository. For consuming projects, start with [templates/AGENTS.md](templates/AGENTS.md).
 
@@ -25,6 +25,7 @@ This file governs maintenance of this repository. For consuming projects, start 
 - For testing tooling changes run node --test tooling/testing/select-tests.test.mjs and python -m unittest discover -s tooling/testing -p test_visual_compare.py (Pillow required); do not alter baseline or map without review.
 - For autonomy tooling run python -m unittest discover -s tooling/autonomy -p "test_*.py"; use trusted synthetic commands only, never production or live model calls without authorization.
 - For metrics, distinguish unknown usage from zero; do not publish private logs or claim savings without matched live evidence. Run autonomy tests for changes.
+- For distribution changes run npm run test:distribution; verify catalog paths, pinned bytes, conflict handling and platform limitations. No automatic publication or consumer changes.
 - Keep templates and documentation consistent. Do not describe planned features as implemented.
 - Do not copy project names, credentials, real user records or internal infrastructure details into the public toolkit.
 - For documentation changes, check links, naming, scope and consistency; for executable changes, run applicable tests.
