@@ -114,19 +114,22 @@ export function plan(opts) {
   requested.push(...(opts.workflow ?? []));
   const modules = resolveModules(data, requested);
   const desired = new Map();
+  const add = (to, from) => {
+    need(!desired.has(to), 'Duplicate target: ' + to);
+    desired.set(to, read(from));
+  };
   for (const module of modules) for (const f of data.modules[module].files) {
-    need(!desired.has(f.to), 'Duplicate target: ' + f.to);
     if (f.to.startsWith('.agents/skills/')) {
-      if (target !== 'claude') desired.set(f.to, read(f.from));
+      if (target !== 'claude') add(f.to, f.from);
       // Both uses native copies for explicit compatibility; audit same-name discovery.
-      if (target !== 'codex') desired.set(f.to.replace('.agents/', '.claude/'), read(f.from));
+      if (target !== 'codex') add(f.to.replace('.agents/', '.claude/'), f.from);
     } else if (f.to.startsWith('.codex/agents/')) {
-      if (target !== 'claude') desired.set(f.to, read(f.from));
+      if (target !== 'claude') add(f.to, f.from);
       if (target !== 'codex') {
         const name = path.basename(f.to, '.toml');
-        desired.set('.claude/agents/' + name + '.md', read('agents/claude/' + name + '.md'));
+        add('.claude/agents/' + name + '.md', 'agents/claude/' + name + '.md');
       }
-    } else desired.set(f.to, read(f.from));
+    } else add(f.to, f.from);
   }
   need(desired.has(GUIDE), 'Catalog missing project instructions');
   checkUnique([...desired.keys()]);

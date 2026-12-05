@@ -11,6 +11,7 @@ const legacy = new Map(Object.entries({
   'resilience-performance-master':['resilience-engineering','performance-optimization'],
   'secure-compliance-reviewer':['privacy-compliance-review','secure-backend-review']
 }));
+const canonical=new Set(["brainstorm-preflight","planning-architect","clean-code-editor","systematic-debugging","code-review","test-impact-analysis","domain-data-modeler","secure-backend-review","privacy-compliance-review","resilience-engineering","performance-optimization","design-handoff","figma-to-code","ux-flow-critic","sandbox-management","exploratory-testing","visual-regression","task-contract"]);
 const dirs=['.agents/skills','.cursor/skills','.codex/skills','.claude/skills'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function stat(p){try{return fs.lstatSync(p)}catch(e){if(e.code==='ENOENT')return null;throw e}}
@@ -64,7 +65,8 @@ export function audit(project,home=os.homedir(),env=process.env){
       instructions.push({path:rel,linked,action:'Preserve and reconcile manually'});
     }catch(e){issues.push({scope:'project',path:rel,reason:e.message})}
   }
-  return {status:'audit',readOnly:true,skills,duplicates,legacy:skills.filter(s=>s.replacements.length),instructions,issues,notes:['No files modified; back up and move obsolete skills outside discovery directories after review.','Audit covers listed directories, not plugin, enterprise or ancestor discovery. Duplicate native copies can be intentional.','No settings contents printed.']};
+  const migrationCandidates=skills.filter(s=>!s.managed&&canonical.has(s.name)).map(s=>({name:s.name,path:s.path,scope:s.scope,sha256:s.sha256,action:'Compare with reviewed canonical version; preserve customizations before moving outside discovery'}));
+  return {status:'audit',readOnly:true,skills,duplicates,legacy:skills.filter(s=>s.replacements.length),migrationCandidates,instructions,issues,notes:['No files modified; back up and move obsolete skills outside discovery directories after review.','Audit covers listed directories, not plugin, enterprise or ancestor discovery. Duplicate native copies can be intentional.','Unmanaged canonical names are candidates, not proof of an outdated version.','No settings contents printed.']};
 }
 export function environment(env=process.env){
   const search=name=>{
