@@ -1,0 +1,44 @@
+name: Distribution compatibility
+
+on:
+  pull_request:
+    paths:
+      - 'tooling/distribution/**'
+      - 'agents/**'
+      - 'skills/**'
+      - 'core/**'
+      - 'workflows/**'
+      - 'templates/**'
+      - 'profiles/**'
+      - 'benchmarks/**'
+      - 'tooling/**'
+      - 'package.json'
+      - '.gitattributes'
+      - '.github/workflows/distribution.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  distribution:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node tooling/validators/validate-skills.mjs
+      - run: python tooling/validators/validate-agents.py
+      - run: npm run test:distribution
+      - run: python -m unittest discover -s tooling/autonomy -p test_claude_adapter.py -v
+      - name: Install real pinned Codex catalog into a temporary consumer
+        run: node tooling/distribution/smoke.mjs

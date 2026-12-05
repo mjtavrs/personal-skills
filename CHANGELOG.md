@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — M9 distribution and CLI
+## Unreleased — M10 Codex-first cross-platform support
+
+- Add read-only migration inventory and runtime PATH diagnostics.
+- Add experimental Claude role adapters, optional runtime targets and headless adapter; actual Claude validation deferred.
+- Add cross-platform distribution tests and CI matrix, including a real pinned Codex catalog smoke.
+- Six mocked Claude tests passed locally; distribution matrix and live Codex pilot pending.
+
+## M9 distribution and CLI (merged)
+
+- User reports tests passed.
 
 - Add local npm CLI, explicit Git pin, dependency-resolved modules/profiles, preview/diff, lock and byte-integrity doctor.
 - Preserve project instructions/config; block collisions, local drift and removals. Add 11 synthetic Git tests and offline package smoke.

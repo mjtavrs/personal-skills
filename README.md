@@ -4,7 +4,7 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 
 ## Status
 
-**M9 — distribution and CLI for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M8 was merged and user reports tests passed. M9 adds a local version-pinned modular installer. M8 adds usage collection, benchmark comparison and opt-in observed token thresholds. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
+**M10 — Codex-first cross-platform distribution for review.** Governance, 18 portable skills, six optional Codex roles, design handoff, sandbox, deterministic testing and an opt-in correction controller, task compiler, checkpoint resume and Codex CLI adapter. M9 was merged and user reports tests passed. M10 adds read-only migration inventory, environment diagnostics and experimental Claude Code support. Real Codex CLI pilot, browser baselines and consumer CI trials remain pending.
 
 ## Start here
 
@@ -19,11 +19,12 @@ A modular, versioned toolkit for AI-assisted software engineering, with an empha
 - [Controlled autonomy](workflows/controlled-autonomy.md): bounded correction, protected criteria and human review.
 - [Operational autonomy](workflows/operational-autonomy.md): generate, preview, execute and resume reviewed contracts.
 - [Observability](tooling/autonomy/METRICS.md): usage, benchmark and advisory budgets.
+- [Experimental Claude adapters](agents/claude/README.md): optional, live validation deferred.
 - [Distribution CLI](tooling/distribution/README.md): pinned install, update, conflicts and doctor.
 - [Workflow routing](workflows/README.md): choose a workflow based on task risk.
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md): delivery status.
 
-## CLI adoption (M9)
+## CLI adoption (M10)
 
 Use [the distribution CLI](tooling/distribution/README.md) to install reviewed profiles and modules into a disposable consumer first. All mutations preview by default. No remote package is published; no runtime configuration is automatically authorized.
 
@@ -45,7 +46,7 @@ No agent runtime, model access, CI integration or Figma connection is provisione
 |---|---|
 | core/ | Shared engineering and safety policies |
 | skills/ | Canonical portable skills and migration catalog |
-| agents/ | Six Codex role definitions; other adapters planned |
+| agents/ | Six Codex role definitions; six experimental Claude adapters |
 | workflows/ | Task routing and workflow recipes |
 | profiles/ | Project-specific context guidance |
 | templates/ | Reusable project instructions and artifacts |

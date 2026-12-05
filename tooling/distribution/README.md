@@ -1,6 +1,6 @@
-# Distribution CLI — M9
+# Distribution CLI — M10
 
-Requires Node.js >=18.3, npm and Git. Use a trusted local checkout. No remote npm package is published; no dependencies, network calls, model calls or automatic configuration are required for installation. This CLI currently installs Codex adapters only.
+Requires Node.js >=18.3, npm and Git. Use a trusted local checkout. No remote npm package is published; no dependencies, network calls, model calls or automatic configuration are required for installation. Codex is the supported adoption priority. Claude-only and dual-runtime installation are experimental; actual runtime verification is deferred.
 
 ## Install the command
 
@@ -44,7 +44,7 @@ pskills update --ref $newRef --apply
 pskills doctor
 ```
 
-Review the diff and back up or commit your consumer changes first. Update preserves the module set. Local edits, missing managed files, unmanaged collisions (even identical bytes), upstream removals and linked/case-alias paths block the plan. There is no force, uninstall or automatic conflict adoption in M9; reconcile manually using reviewed Git diffs. Never edit the lock simply to hide drift. A claim prevents concurrent installer invocations. Writes use per-file atomic creation/replacement and best-effort rollback for caught failures; abrupt process death can leave partial state and a claim. Inspect Git diff and restore from reviewed backup before removing a stale claim. Empty directories may remain. Do not run with untrusted concurrent writers. File hashes verify bytes, not authenticity or security.
+Review the diff and back up or commit your consumer changes first. Update preserves the module set; --target both can add the second runtime at a reviewed M10 commit. Removing a runtime is blocked. Local edits, missing managed files, unmanaged collisions (even identical bytes), upstream removals and linked/case-alias paths block the plan. There is no force, uninstall or automatic conflict adoption in M9; reconcile manually using reviewed Git diffs. Never edit the lock simply to hide drift. A claim prevents concurrent installer invocations. Writes use per-file atomic creation/replacement and best-effort rollback for caught failures; abrupt process death can leave partial state and a claim. Inspect Git diff and restore from reviewed backup before removing a stale claim. Empty directories may remain. Do not run with untrusted concurrent writers. File hashes verify bytes, not authenticity or security.
 
 On Windows, preserve LF for managed text when committing/checking out the consumer (review project .gitattributes, especially for the hash-bound SVG). Do not change hashes to conceal newline conversion. The installer copies exact blob bytes and doctor reports checkout drift. No automatic .gitattributes edit.
 
@@ -56,4 +56,14 @@ doctor verifies lock and installed bytes, reports manual AGENTS integration and 
 npm run test:distribution
 ```
 
-11 automated cases use temporary Git repositories with synthetic content. Linux package smoke: npm pack and offline global install into a temporary prefix, then pskills --help. Windows/macOS actual CLI and Codex discovery remain pending. See [pilot](../../benchmarks/distribution.md).
+18 automated cases use temporary Git repositories with synthetic content. Linux package smoke: npm pack and offline global install into a temporary prefix, then pskills --help. Windows/macOS actual CLI and Codex discovery remain pending. See [pilot](../../benchmarks/distribution.md).
+
+## Migration and environment diagnostics (M10)
+
+Before init or update, run `pskills migrate --dry-run`. This is read-only and needs no lock. It scans direct project/user skill directories and configured Codex/Claude homes, reports legacy aliases, duplicate names, unmanaged canonical-name candidates, instruction links and skipped paths. It does not prove actual runtime discovery, compare against a remote version, inspect every plugin or delete files. Keep backups; move only reviewed obsolete copies outside discovery and preserve customizations. Existing AGENTS.md must be reconciled manually with `.pskills/PROJECT-INSTRUCTIONS.md`. Do not use migration output as permission to remove global skills that other projects need.
+
+Doctor includes migration inventory and PATH presence for common executables. It does not run them, check login or certify isolation. Missing optional Claude/Docker dependencies do not prevent Codex installation. Keep the output private if it contains local paths.
+
+For experimental Claude installation, use `--target claude` or `--target both`; existing CLAUDE.md is preserved and manualClaudeMerge signals the need to review an @AGENTS.md import. Both installs separate native copies, so check actual duplicate discovery. No Claude account or configuration is needed for --target codex. The experimental headless adapter stays in the trusted source checkout and is not wired into default policies.
+
+Run `node tooling/distribution/smoke.mjs` from a committed M10 checkout to validate the real catalog. See [cross-platform pilot](../../benchmarks/cross-platform.md). The matrix is not evidence of actual Codex/Claude runtime discovery.
