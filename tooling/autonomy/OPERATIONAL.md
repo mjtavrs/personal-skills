@@ -42,3 +42,5 @@ python -m unittest discover -s tooling/autonomy -p "test_*.py" -v
 ```
 
 M7.1 tests use the original M7 controller, temporary workspaces, real synthetic subprocesses and a mocked Codex runner. They do not establish real CLI support, effective permissions, live model behavior or savings. See [workflow](../../workflows/operational-autonomy.md).
+
+M10 adds an [experimental Claude adapter](CLAUDE-EXPERIMENTAL.md) in the trusted source checkout only. Codex remains the supported adoption priority; do not enable Codex usage metering for Claude.

@@ -14,11 +14,14 @@ Each milestone requires evidence and review before being called complete. This r
 | M7 | Controlled autonomy | Opt-in command controller, correction bounds, failure escalation, protected-input hashes, review and evidence; live adapter pilot required | Merged; tests passed (user report); live adapters pending |
 | M7.1 | Operational autonomy | Contract compiler, Codex adapter, checkpoint resume and complexity budgets; real CLI pilot required | Merged; user reports tests passed; real CLI pilot pending |
 | M8 | Metrics & benchmark | Compare matched workflows, account for measured tokens/cost/time/quality across segments; advisory budgets and between-invocation token controls | Merged; user reports tests passed; live benchmark pending |
-| M9 | Distribution & CLI | Version-pinned modular installation, dry-run/diff, lock and conflict detection; Windows/macOS validation | Proposed for review; 11 Linux tests and offline package smoke passed; platform/runtime pilots pending |
-| M10 | Cross-platform support | Claude Code and other adapters validated separately; shared skills remain portable | Planned |
+| M9 | Distribution & CLI | Version-pinned modular installation, dry-run/diff, lock and conflict detection; Windows/macOS validation | Merged; user reports tests passed; runtime pilots pending |
+| M10 | Codex-first cross-platform support | Read-only migration audit, platform diagnostics, pinned distribution matrix, Windows/macOS pilot | Proposed for review; matrix and live Codex pilot pending |
+| Post-M10 | Experimental Claude Code | Actual runtime, permissions and usage accounting | Deferred until adoption |
 
 Collect a baseline before introducing new agents (M3–M5); M8 consolidates and evaluates those measurements. Prefer a small representative pilot and stop expanding automation that does not improve cost, time or quality.
 
 M7.1 supplies an opt-in compiler, resume controller and Codex CLI adapter, not a security sandbox, process-tree limit, hard token budget or verified live Codex integration. Live consumer visual baseline, CI and adapter trials remain outstanding.
 
 M8 adds local metrics, comparison and advisory budget recommendations, not a hard token limit or verified savings. Real CLI usage and matched benchmark pilots remain required.
+
+Codex is the primary runtime. Claude Code support is experimental and does not block Codex adoption. M10 code review and CI are separate from live runtime acceptance.
