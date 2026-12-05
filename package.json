@@ -1,10 +1,20 @@
 {
   "name": "personal-skills-cli",
-  "version": "3.0.0-dev.9",
+  "version": "3.0.0-dev.10",
   "private": true,
   "type": "module",
-  "bin": { "pskills": "tooling/distribution/cli.mjs" },
-  "files": ["tooling/distribution/cli.mjs", "tooling/distribution/installer.mjs"],
-  "engines": { "node": ">=18.3" },
-  "scripts": { "test:distribution": "node --test tooling/distribution/installer.test.mjs" }
+  "bin": {
+    "pskills": "tooling/distribution/cli.mjs"
+  },
+  "files": [
+    "tooling/distribution/cli.mjs",
+    "tooling/distribution/installer.mjs",
+    "tooling/distribution/migration.mjs"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "test:distribution": "node --test tooling/distribution/installer.test.mjs tooling/distribution/cross-platform.test.mjs"
+  }
 }

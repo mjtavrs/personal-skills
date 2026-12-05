@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 
 export const LOCK = 'pskills.lock.json';
 const GUIDE = '.pskills/PROJECT-INSTRUCTIONS.md';
+const TARGETS = ['codex', 'claude', 'both'];
+const CLAUDE_BOOTSTRAP = Buffer.from('# CLAUDE.md\n\n@AGENTS.md\n');
 const BOOTSTRAP = Buffer.from('# AGENTS.md\n\nRead and follow the installed [Personal Skills instructions](.pskills/PROJECT-INSTRUCTIONS.md) when applicable. Keep project-specific context, commands and constraints in this file.\n');
 const claim = '.pskills-install.claim';
 const need = (ok, message) => { if (!ok) throw new Error(message); };
@@ -20,7 +22,7 @@ function safeRelative(rel) {
   return typeof rel === 'string' && rel.length > 0 && rel.split('/').every(part => /^[A-Za-z0-9._-]+$/.test(part) && !['.', '..', '.git'].includes(part.toLowerCase()) && !part.endsWith('.') && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part));
 }
 function safeTarget(rel) {
-  return safeRelative(rel) && (rel.startsWith('.pskills/') || /^\.agents\/skills\/[a-z0-9-]+\/SKILL\.md$/.test(rel) || /^\.codex\/agents\/[a-z0-9-]+\.toml$/.test(rel));
+  return safeRelative(rel) && (rel.startsWith('.pskills/') || /^\.agents\/skills\/[a-z0-9-]+\/SKILL\.md$/.test(rel) || /^\.codex\/agents\/[a-z0-9-]+\.toml$/.test(rel) || /^\.claude\/agents\/[a-z0-9-]+\.md$/.test(rel) || /^\.claude\/skills\/[a-z0-9-]+\/SKILL\.md$/.test(rel));
 }
 function checkUnique(paths) {
   const folded = paths.map(p => p.toLowerCase());
@@ -89,7 +91,7 @@ function readLock(root) {
   const bytes = existing(root, LOCK);
   if (!bytes) return null;
   const lock = JSON.parse(bytes);
-  need(lock.version === 1 && lock.target === 'codex' && sha(lock.ref) && list(lock.modules) && lock.modules.includes('core') && object(lock.files) && own(lock.files, GUIDE), 'Invalid lock');
+  need(lock.version === 1 && TARGETS.includes(lock.target) && sha(lock.ref) && list(lock.modules) && lock.modules.includes('core') && object(lock.files) && own(lock.files, GUIDE), 'Invalid lock');
   for (const [rel, value] of Object.entries(lock.files)) need(safeTarget(rel) && typeof value === 'string' && /^[a-f0-9]{64}$/.test(value), 'Invalid lock path/hash');
   checkUnique(Object.keys(lock.files));
   return { lock, bytes };
@@ -97,7 +99,9 @@ function readLock(root) {
 export function plan(opts) {
   const root = rootDir(opts.project), prior = readLock(root);
   need(opts.action === 'init' ? !prior : prior, opts.action === 'init' ? 'Project already initialized' : 'Initialize project first');
-  need(opts.target === undefined || opts.target === 'codex', 'M9 supports Codex only');
+  const target = opts.target ?? prior?.lock.target ?? 'codex';
+  need(TARGETS.includes(target), 'Unknown runtime target');
+  need(!prior || target === prior.lock.target || target === 'both', 'Runtime removal requires manual migration');
   const ref = opts.action === 'install' ? prior.lock.ref : opts.ref;
   need(sha(ref), 'Explicit 40-character commit SHA required');
   need(opts.source, 'Set --source or PSKILLS_SOURCE to a trusted checkout');
@@ -112,7 +116,17 @@ export function plan(opts) {
   const desired = new Map();
   for (const module of modules) for (const f of data.modules[module].files) {
     need(!desired.has(f.to), 'Duplicate target: ' + f.to);
-    desired.set(f.to, read(f.from));
+    if (f.to.startsWith('.agents/skills/')) {
+      if (target !== 'claude') desired.set(f.to, read(f.from));
+      // Both uses native copies for explicit compatibility; audit same-name discovery.
+      if (target !== 'codex') desired.set(f.to.replace('.agents/', '.claude/'), read(f.from));
+    } else if (f.to.startsWith('.codex/agents/')) {
+      if (target !== 'claude') desired.set(f.to, read(f.from));
+      if (target !== 'codex') {
+        const name = path.basename(f.to, '.toml');
+        desired.set('.claude/agents/' + name + '.md', read('agents/claude/' + name + '.md'));
+      }
+    } else desired.set(f.to, read(f.from));
   }
   need(desired.has(GUIDE), 'Catalog missing project instructions');
   checkUnique([...desired.keys()]);
@@ -130,10 +144,13 @@ export function plan(opts) {
   const agents = existing(root, 'AGENTS.md');
   if (!agents && opts.action === 'init') changes.push({rel:'AGENTS.md',before:null,bytes:BOOTSTRAP});
   const linked = agents ? agents.toString('utf8').includes(GUIDE) : opts.action === 'init';
-  const lock = {version:1,target:'codex',ref,modules,files:Object.fromEntries([...desired].sort(([a],[b])=>a.localeCompare(b,'en')).map(([rel,bytes])=>[rel,hash(bytes)]))};
+  const claude = target === 'codex' ? null : existing(root, 'CLAUDE.md');
+  if (target !== 'codex' && !claude && (opts.action === 'init' || prior?.lock.target === 'codex')) changes.push({rel:'CLAUDE.md',before:null,bytes:CLAUDE_BOOTSTRAP});
+  const manualClaudeMerge = target !== 'codex' && (claude ? !/^@AGENTS\.md\s*$/m.test(claude.toString('utf8')) : !changes.some(c=>c.rel==='CLAUDE.md'));
+  const lock = {version:1,target,ref,modules,files:Object.fromEntries([...desired].sort(([a],[b])=>a.localeCompare(b,'en')).map(([rel,bytes])=>[rel,hash(bytes)]))};
   const lockBytes = json(lock);
   if (!prior || !prior.bytes.equals(lockBytes)) changes.push({rel:LOCK,before:prior?.bytes ?? null,bytes:lockBytes});
-  return {root,ref,modules,changes,conflicts,manualAgentsMerge:!linked};
+  return {root,ref,target,modules,changes,conflicts,manualAgentsMerge:!linked,manualClaudeMerge};
 }
 function write(root, rel, before, bytes) {
   const current = existing(root, rel);
@@ -182,7 +199,7 @@ function textDiff(before, after) {
   } catch { return { omitted:'not UTF-8' }; }
 }
 export function report(p, status, diff=false) {
-  return {status,ref:p.ref,modules:p.modules,changes:p.changes.map(c=>({path:c.rel,action:c.before?'update':'create',beforeSHA256:c.before?hash(c.before):null,afterSHA256:hash(c.bytes),...(diff?{textDiff:textDiff(c.before,c.bytes)}:{})})),conflicts:p.conflicts,manualAgentsMerge:p.manualAgentsMerge};
+  return {status,ref:p.ref,target:p.target,modules:p.modules,changes:p.changes.map(c=>({path:c.rel,action:c.before?'update':'create',beforeSHA256:c.before?hash(c.before):null,afterSHA256:hash(c.bytes),...(diff?{textDiff:textDiff(c.before,c.bytes)}:{})})),conflicts:p.conflicts,manualAgentsMerge:p.manualAgentsMerge,manualClaudeMerge:p.manualClaudeMerge};
 }
 export function doctor(project) {
   const root = rootDir(project), prior = readLock(root);
@@ -194,5 +211,5 @@ export function doctor(project) {
     catch (error) { problems.push({path:rel,reason:error.message}); }
   }
   const agents = existing(root,'AGENTS.md');
-  return {status:problems.length?'blocked':'ok',ref:prior.lock.ref,modules:prior.lock.modules,problems,manualAgentsMerge:!agents?.toString('utf8').includes(GUIDE),runtimeVerified:false,notes:['File integrity only; verify Codex discovery, Python, Docker, MCP and isolation separately.']};
+  return {status:problems.length?'blocked':'ok',ref:prior.lock.ref,target:prior.lock.target,modules:prior.lock.modules,problems,manualAgentsMerge:!agents?.toString('utf8').includes(GUIDE),manualClaudeMerge:prior.lock.target!=='codex'&&!/^@AGENTS\.md\s*$/m.test(existing(root,'CLAUDE.md')?.toString('utf8')??''),runtimeVerified:false,notes:['File integrity only; verify Codex discovery, Python, Docker, MCP and isolation separately.']};
 }
